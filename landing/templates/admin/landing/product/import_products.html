@@ -1,0 +1,120 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label='landing' %}">فروشگاه عصر ارتباط</a>
+  &rsaquo; <a href="{% url 'admin:landing_product_changelist' %}">محصولات</a>
+  &rsaquo; درون‌ریزی دسته‌ای محصولات
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" style="max-width: 900px; margin: 0 auto; direction: rtl; text-align: right; font-family: inherit;">
+  
+  <div style="background: #ffffff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; margin-bottom: 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #034694; padding-bottom: 12px; margin-bottom: 20px;">
+      <h2 style="margin: 0; color: #034694; font-size: 1.35rem; font-weight: 800;">
+        📥 درون‌ریزی دسته‌ای محصولات (CSV و ZIP تصاویر)
+      </h2>
+      <a href="{% url 'admin:landing_product_import_template' %}" class="button" style="background: #0284c7; color: #fff; font-weight: 600; padding: 8px 14px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+        📄 دانلود قالب آماده CSV
+      </a>
+    </div>
+
+    {% if errors %}
+    <div style="background: #fee2e2; border-right: 4px solid #ef4444; padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; color: #991b1b;">
+      <h4 style="margin: 0 0 8px 0; font-weight: bold;">خطا در اطلاعات ارسالی:</h4>
+      <ul style="margin: 0; padding-right: 20px;">
+        {% for err in errors %}
+        <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" style="margin-top: 10px;">
+      {% csrf_token %}
+
+      <div style="margin-bottom: 20px;">
+        <label for="id_csv_file" style="display: block; font-weight: bold; margin-bottom: 6px; color: #1e293b;">
+          ۱. فایل اطلاعات محصولات (CSV) <span style="color: #ef4444;">* الزامی</span>:
+        </label>
+        <input type="file" name="csv_file" id="id_csv_file" accept=".csv,text/csv" required
+               style="display: block; width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;">
+        <span style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 4px;">
+          فرمت مجاز: CSV کدگذاری‌شده با UTF-8 یا UTF-8 with BOM (حداکثر ۱ مگابایت)
+        </span>
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <label for="id_zip_file" style="display: block; font-weight: bold; margin-bottom: 6px; color: #1e293b;">
+          ۲. فایل فشرده تصاویر محصولات (ZIP) <span style="color: #64748b; font-weight: normal;">(اختیاری)</span>:
+        </label>
+        <input type="file" name="zip_file" id="id_zip_file" accept=".zip,application/zip"
+               style="display: block; width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;">
+        <span style="font-size: 0.85rem; color: #64748b; display: block; margin-top: 4px;">
+          فایل‌های تصویری (JPG, PNG, WebP) با نام منطبق بر ستون image_filename در فایل CSV (حداکثر ۵۰ مگابایت، فقط فایل تصویری)
+        </span>
+      </div>
+
+      <div style="background: #f1f5f9; padding: 16px; border-radius: 8px; margin-bottom: 24px;">
+        <div style="margin-bottom: 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; color: #0f172a;">
+            <input type="checkbox" name="dry_run" id="id_dry_run" value="1" style="width: 18px; height: 18px;">
+            <span>اجرای آزمایشی (Dry Run) بدون ذخیره در پایگاه داده یا دیسک</span>
+          </label>
+          <span style="font-size: 0.85rem; color: #475569; display: block; margin-right: 26px; margin-top: 2px;">
+            پیش‌نمایش تغییرات و گزارش تمام خطاها بدون هیچ‌گونه دستکاری در سیستم.
+          </span>
+        </div>
+
+        <div>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; color: #0f172a;">
+            <input type="checkbox" name="activate" id="id_activate" value="1" style="width: 18px; height: 18px;">
+            <span>فعال‌سازی آنی محصولات وارد شده (تنظیم is_active=True)</span>
+          </label>
+          <span style="font-size: 0.85rem; color: #475569; display: block; margin-right: 26px; margin-top: 2px;">
+            در صورت عدم انتخاب، محصولات جدید به صورت غیرفعال ذخیره می‌شوند تا بتوانید در پنل مدیریت بررسی و سپس منتشر کنید.
+          </span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <button type="submit" class="button" style="background: #034694; color: #ffffff; padding: 10px 24px; font-weight: bold; font-size: 1rem; border-radius: 8px; border: none; cursor: pointer;">
+          🚀 شروع پردازش و درون‌ریزی
+        </button>
+        <a href="{% url 'admin:landing_product_changelist' %}" class="button" style="background: #64748b; color: #fff; padding: 10px 20px; font-weight: 600; border-radius: 8px; text-decoration: none;">
+          انصراف و بازگشت
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Help & Rules Card -->
+  <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; color: #334155; font-size: 0.9rem;">
+    <h3 style="margin-top: 0; color: #0f172a; font-size: 1.1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+      راهنمای آماده‌سازی اطلاعات
+    </h3>
+    <ul style="line-height: 1.8; padding-right: 20px;">
+      <li><strong>ستون‌های اجباری:</strong> <code>name</code> (نام فارسی محصول)، <code>brand</code> (برند)، <code>category_slug</code> (شناسه انگلیسی دسته‌بندی).</li>
+      <li><strong>قیمت:</strong> ارقام انگلیسی یا فارسی همراه با جداکننده هزارگان (، یا ,) قابل قبول است. سطر با قیمت خالی به عنوان <em>«قیمت روز: استعلام بگیرید»</em> درج می‌شود.</li>
+      <li><strong>شناسه‌های مجاز دسته‌بندی:</strong>
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">mobilephone</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">mobile-accessories</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">computer-devices</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">tablets-readers</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">powerbank</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">game-console</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">headphones</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">smart-watch</code>,
+        <code style="background:#e2e8f0; padding: 2px 6px; border-radius: 4px;">smart-gadget</code>.
+      </li>
+      <li><strong>تصاویر:</strong> به صورت خودکار به نسبت استاندارد ۴:۳ (۱۰۰۰x۷۵۰ پیکسل) فیت و به فرمت وب‌پی تبدیل شده و متادیتا پاک می‌شود.</li>
+      <li><strong>جلوگیری از تکرار:</strong> در صورت یکسان بودن نام محصول و برند با محصولات موجود، اطلاعات محصول بروزرسانی خواهد شد.</li>
+    </ul>
+  </div>
+
+</div>
+{% endblock %}

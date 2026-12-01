@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  html[data-theme="light"] {
+    /* Light Neutrals */
+    --ae-base: 248 248 248;          /* #F8F8F8 */
+    --ae-surface: 255 255 255;       /* #FFFFFF */
+    --ae-surface-high: 236 236 236;  /* #ECECEC */
+    --ae-border: 216 216 216;        /* #D8D8D8 */
+    --ae-text: 26 26 26;             /* #1A1A1A */
+    --ae-text-muted: 85 85 85;       /* #555555 */
+    --ae-text-faint: 102 102 102;    /* #666666 */
+
+    /* Light Accent: Navy (#0B4A9A) - accent_preset is ignored in light theme */
+    --ae-accent: 11 74 154;          /* #0B4A9A - button */
+    --ae-accent-hover: 7 58 124;     /* #073A7C - hover */
+    --ae-on-accent: 255 255 255;     /* #FFFFFF - on-accent */
+    --ae-accent-text: 11 74 154;     /* #0B4A9A - accent text */
+
+    /* WhatsApp icon green (>= 3:1 on white) */
+    --ae-whatsapp: 26 158 79;        /* #1A9E4F */
+  }
+
+  html[data-theme="dark"] {
+    /* Dark Neutrals */
+    --ae-base: 14 17 22;          /* #0E1116 */
+    --ae-surface: 21 26 33;       /* #151A21 */
+    --ae-surface-high: 27 33 42;  /* #1B212A */
+    --ae-border: 38 43 51;        /* #262B33 */
+    --ae-text: 236 239 244;       /* #ECEFF4 */
+    --ae-text-muted: 154 164 178; /* #9AA4B2 */
+    --ae-text-faint: 123 133 148; /* #7B8594 */
+
+    /* Default Dark Accent Preset: Blue */
+    --ae-accent: 37 99 235;       /* #2563EB - button */
+    --ae-accent-hover: 29 78 216; /* #1D4ED8 - hover */
+    --ae-on-accent: 255 255 255;  /* #FFFFFF - on-accent */
+    --ae-accent-text: 96 165 250; /* #60A5FA - accent text */
+
+    --ae-whatsapp: 26 158 79;
+  }
+
+  html[data-theme="dark"][data-accent="blue"] {
+    --ae-accent: 37 99 235;
+    --ae-accent-hover: 29 78 216;
+    --ae-on-accent: 255 255 255;
+    --ae-accent-text: 96 165 250;
+  }
+
+  html[data-theme="dark"][data-accent="emerald"] {
+    --ae-accent: 52 211 153;
+    --ae-accent-hover: 43 191 136;
+    --ae-on-accent: 5 46 31;
+    --ae-accent-text: 110 231 183;
+  }
+
+  html[data-theme="dark"][data-accent="rose"] {
+    --ae-accent: 225 29 72;
+    --ae-accent-hover: 190 18 60;
+    --ae-on-accent: 255 255 255;
+    --ae-accent-text: 251 113 133;
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgb(var(--ae-accent));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .rounded-DEFAULT {
+    border-radius: 12px;
+  }
+  .aspect-4\/3,
+  .aspect-\[4\/3\] {
+    aspect-ratio: 4 / 3;
+  }
+  .aspect-16\/10,
+  .aspect-\[16\/10\] {
+    aspect-ratio: 16 / 10;
+  }
+  .aurora-container {
+    width: 100%;
+    max-width: var(--aurora-content-max-width, 2200px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  @layer utilities {
+    .aurora-container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+}

@@ -1,0 +1,1161 @@
+{% load static humanize landing_tags %}<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth" data-theme="{{ site_settings.effective_theme|default:'light' }}" data-accent="{{ site_settings.effective_accent_preset|default:'blue' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  {% if is_preview_mode %}
+  <meta name="robots" content="noindex, nofollow">
+  {% endif %}
+  <title>مبیت (عصر ارتباط) — فروشگاه اینترنتی کالای دیجیتال | mobit.ir</title>
+  <meta name="description" content="فروشگاه اینترنتی مبیت (مجموعه عصر ارتباط)؛ خرید گوشی موبایل، لپ‌تاپ، ساعت هوشمند، کنسول بازی و لوازم جانبی دیجیتال با قیمت روز و ضمانت اصالت در mobit.ir">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="مبیت (عصر ارتباط) — فروشگاه اینترنتی کالای دیجیتال | mobit.ir">
+  <meta property="og:description" content="خرید مطمئن گوشی موبایل، لپ‌تاپ، کنسول بازی، ساعت هوشمند و لوازم جانبی دیجیتال با قیمت روز در mobit.ir">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:site_name" content="مبیت — عصر ارتباط (mobit.ir)">
+
+  <!-- Local Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{% static 'landing/images/favicon.svg' %}">
+
+  <!-- Self-Hosted Local Fonts & Stylesheets (Completely local, no external CDN) -->
+  <link rel="stylesheet" href="{% static 'landing/css/vazirmatn.css' %}?v=6.0">
+  <link rel="stylesheet" href="{% static 'landing/css/tailwind.min.css' %}?v=6.0">
+  <link rel="stylesheet" href="{% static 'landing/css/aurora-glass.css' %}?v=6.0">
+
+  <!-- Structured Data: ElectronicsStore -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ElectronicsStore",
+    "name": "مبیت (عصر ارتباط)",
+    "alternateName": "mobit.ir",
+    "url": "{{ site_settings.shop_url|default:'https://www.mobit.ir'|escapejs }}"{% if site_settings.phone %},
+    "telephone": "{{ site_settings.phone|escapejs }}"{% endif %}{% if site_settings.email %},
+    "email": "{{ site_settings.email|escapejs }}"{% endif %}{% if site_settings.address %},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ site_settings.address|escapejs }}",
+      "addressCountry": "IR"
+    }{% endif %}
+  }
+  </script>
+
+  {% if faqs %}
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for faq in faqs %}
+      {
+        "@type": "Question",
+        "name": "{{ faq.question|escapejs }}",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "{{ faq.answer|escapejs }}"
+        }
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+  {% endif %}
+</head>
+<body class="min-h-screen bg-ae-base text-ae-text font-body antialiased overflow-x-clip">
+
+  {% if not is_preview_mode and request.user.is_staff and missing_settings %}
+  <!-- Staff-Only Setup Notice (Dismissible) -->
+  <aside id="staffSetupNotice" class="relative z-50 bg-amber-950/85 border-b border-amber-500/40 px-4 py-2.5 text-amber-200 text-[14px]">
+    <div class="aurora-container flex items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="font-bold text-amber-100">برای نمایش کامل صفحه، این موارد را در ادمین پر کنید:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          {% for item in missing_settings %}
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-900/60 border border-amber-500/30 text-amber-200 text-[13px]">
+            <span>•</span>
+            <span>{{ item }}</span>
+          </span>
+          {% endfor %}
+        </div>
+      </div>
+      <button type="button" id="dismissStaffNoticeBtn" class="text-amber-300 hover:text-white p-1 rounded-lg hover:bg-amber-800/50 transition shrink-0" aria-label="بستن اعلان">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+  </aside>
+  {% endif %}
+
+  <!-- Sentinel for Sticky Header (8px threshold) -->
+  <div id="header-sentinel" class="w-full h-2 pointer-events-none -mb-2" aria-hidden="true"></div>
+
+  <!-- 1. Sticky Header Bar -->
+  <header id="site-header">
+    <div class="aurora-container">
+      <div class="flex items-center justify-between py-2 sm:py-3 flex-nowrap gap-2 min-h-[52px] sm:min-h-[70px]">
+        <!-- Brand / Logo -->
+        {% if is_preview_mode %}
+        <a href="#categories" class="inline-flex items-center gap-2 select-none shrink-0 group">
+        {% elif site_settings.shop_url %}
+        <a href="{{ site_settings.shop_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 select-none shrink-0 group">
+        {% else %}
+        <a href="{% url 'landing:home' %}" class="inline-flex items-center gap-2 select-none shrink-0 group">
+        {% endif %}
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-DEFAULT bg-[#0B4A9A] text-white flex items-center justify-center font-headline text-headline-md font-bold shadow-sm shrink-0 transition-transform group-hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-title text-[15px] sm:text-title-md text-ae-text whitespace-nowrap leading-tight">عصر ارتباط</span>
+            <span class="text-[10px] sm:text-[11px] text-ae-text-muted font-label">فروشگاه اینترنتی mobit.ir</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="منوی اصلی" class="hidden md:block">
+          <ul class="flex items-center gap-gutter-lg lg:gap-gutter-xl">
+            {% if is_preview_mode or categories %}
+            <li><a href="#categories" class="font-label text-label-lg text-ae-text-muted hover:text-ae-text transition-colors duration-state-change">دسته‌بندی‌ها</a></li>
+            {% endif %}
+            {% if is_preview_mode %}
+            <li><a href="#featured-products" class="font-label text-label-lg text-ae-text-muted hover:text-ae-text transition-colors duration-state-change">منتخب‌های مبیت</a></li>
+            <li><a href="#about" class="font-label text-label-lg text-ae-text-muted hover:text-ae-text transition-colors duration-state-change">درباره مبیت</a></li>
+            {% else %}
+              {% for nav_link in nav_section_links %}
+              <li><a href="{{ nav_link.url }}" class="font-label text-label-lg text-ae-text-muted hover:text-ae-text transition-colors duration-state-change">{{ nav_link.title }}</a></li>
+              {% endfor %}
+            {% endif %}
+            {% if is_preview_mode or faqs %}
+            <li><a href="#faq" class="font-label text-label-lg text-ae-text-muted hover:text-ae-text transition-colors duration-state-change">سؤالات متداول</a></li>
+            {% endif %}
+            <li><a href="#consultation" class="font-label text-label-lg text-ae-text-muted hover:text-ae-text transition-colors duration-state-change">مشاوره خرید</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="#consultation" class="scroll-to-consultation hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-ae-surface-high/70 hover:bg-ae-surface-high border border-ae-border text-ae-text font-label text-[13px] transition shrink-0">
+            <svg class="w-4 h-4 text-ae-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5zM12 19h4a2 2 0 002-2"/>
+            </svg>
+            <span>مشاوره خرید</span>
+          </a>
+
+          {% if is_preview_mode %}
+          <a href="#categories" id="headerStoreBtn" class="hidden md:inline-flex items-center justify-center px-3.5 sm:px-gutter-lg py-1.5 sm:py-2.5 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-[13px] sm:text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5 shrink-0 whitespace-nowrap min-h-[44px]">
+            <span>ورود به فروشگاه</span>
+          </a>
+          {% elif site_settings.shop_url %}
+          <a href="{{ site_settings.shop_url }}" target="_blank" rel="noopener noreferrer" id="headerStoreBtn" class="hidden md:inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-gutter-lg py-1.5 sm:py-2.5 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-[13px] sm:text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5 shrink-0 whitespace-nowrap min-h-[44px]">
+            <span>ورود به فروشگاه</span>
+          </a>
+          {% endif %}
+
+          <!-- Mobile Menu Hamburger Button -->
+          <button type="button" id="mobileMenuToggle" class="md:hidden p-2 rounded-DEFAULT bg-ae-surface-high/70 hover:bg-ae-surface-high border border-ae-border text-ae-text transition shrink-0" aria-label="منوی سایت">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Access Horizontal Strip (< 768px) -->
+      <nav aria-label="دسترسی سریع موبایل" class="md:hidden py-1.5 border-t border-ae-border/40 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 whitespace-nowrap text-xs">
+          {% if is_preview_mode or categories %}
+          <a href="#categories" class="px-2.5 py-1 rounded-full bg-ae-surface-high/60 border border-ae-border text-ae-text-muted hover:text-ae-text shrink-0">دسته‌بندی‌ها</a>
+          {% endif %}
+          {% if is_preview_mode %}
+          <a href="#featured-products" class="px-2.5 py-1 rounded-full bg-ae-surface-high/60 border border-ae-border text-ae-text-muted hover:text-ae-text shrink-0">منتخب‌های مبیت</a>
+          <a href="#about" class="px-2.5 py-1 rounded-full bg-ae-surface-high/60 border border-ae-border text-ae-text-muted hover:text-ae-text shrink-0">درباره مبیت</a>
+          {% else %}
+            {% for nav_link in nav_section_links %}
+            <a href="{{ nav_link.url }}" class="px-2.5 py-1 rounded-full bg-ae-surface-high/60 border border-ae-border text-ae-text-muted hover:text-ae-text shrink-0">{{ nav_link.title }}</a>
+            {% endfor %}
+          {% endif %}
+          {% if is_preview_mode or faqs %}
+          <a href="#faq" class="px-2.5 py-1 rounded-full bg-ae-surface-high/60 border border-ae-border text-ae-text-muted hover:text-ae-text shrink-0">سؤالات متداول</a>
+          {% endif %}
+          <a href="#consultation" class="scroll-to-consultation px-2.5 py-1 rounded-full bg-ae-accent/10 border border-ae-accent/30 text-ae-accent-text font-medium shrink-0">درخواست مشاوره</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="aurora-page-wrapper {% if is_preview_mode or site_settings.shop_url or site_settings.phone or site_settings.whatsapp or site_settings.bale_url %}has-sticky-bar{% endif %}">
+
+    <!-- Page-Level Aurora Glow Background Layer -->
+    <div id="aurora-glow-layer" class="pointer-events-none absolute inset-0 z-0 overflow-clip" aria-hidden="true">
+      <div class="aurora-grain"></div>
+      <div class="aurora-glow aurora-glow-1 aurora-glow-accent"></div>
+      <div class="aurora-glow aurora-glow-2 aurora-glow-neutral"></div>
+      <div class="aurora-glow aurora-glow-8 aurora-glow-accent hidden md:block"></div>
+      <div class="aurora-glow aurora-glow-3 aurora-glow-accent hidden md:block"></div>
+      <div class="aurora-glow aurora-glow-4 aurora-glow-neutral hidden md:block"></div>
+      <div class="aurora-glow aurora-glow-9 aurora-glow-accent hidden md:block"></div>
+      <div class="aurora-glow aurora-glow-5 aurora-glow-accent hidden md:block"></div>
+      <div class="aurora-glow aurora-glow-6 aurora-glow-neutral hidden md:block"></div>
+      <div class="aurora-glow aurora-glow-7 aurora-glow-accent hidden md:block"></div>
+    </div>
+
+    <main class="relative z-10">
+      <!-- 2. Hero -->
+      <section class="aurora-container relative mt-4 sm:mt-gutter-lg" aria-label="بخش معرفی">
+        <div id="hero-card" class="relative z-10 flex flex-col lg:grid lg:grid-cols-12 2xl:grid-cols-[1.05fr_0.95fr] gap-gutter-md lg:gap-gutter-xl 2xl:gap-16 items-center px-4 sm:px-gutter-xl 2xl:px-10 pt-8 pb-12 sm:pt-12 sm:pb-20 rounded-xl bg-ae-surface/55 backdrop-blur-xl border border-ae-border">
+          <div id="hero-text-col" class="col-span-12 lg:col-span-7 2xl:col-span-1 flex flex-col items-start 2xl:justify-center 2xl:h-full gap-gutter-md 2xl:gap-6">
+            <span id="hero-badge" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-ae-surface-high/70 border border-ae-accent/30 font-label text-label-md text-ae-accent-text">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5M3 9v11a1 1 0 001 1h16a1 1 0 001-1V9M3 9h18M9 21V12h6v9"/></svg>
+              </span>
+              <span>مجموعه عصر ارتباط • mobit.ir</span>
+            </span>
+
+            <h1 id="hero-h1" class="font-display text-display-lg-mobile md:text-display-lg 2xl:text-[clamp(40px,2.7vw,64px)] 2xl:leading-[1.25] text-ae-text text-balance 2xl:text-wrap max-w-2xl 2xl:max-w-none 2xl:w-full">
+              <span class="text-ae-accent-text">گوشی، لپ‌تاپ، ساعت&nbsp;هوشمند و کنسول&nbsp;بازی</span>؛ با اطمینان از mobit.ir بخرید
+            </h1>
+
+            <p id="hero-subline" class="font-body text-body-lg text-ae-text-muted max-w-xl 2xl:max-w-2xl 2xl:text-[19px] 2xl:leading-[32px] text-pretty">
+              کالای دیجیتال مورد نظرتان را با قیمت روز، مشخصات فنی دقیق و ضمانت اصالت در فروشگاه اینترنتی مبیت (عصر ارتباط) انتخاب کنید.
+            </p>
+
+            <div id="hero-buttons" class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              {% if is_preview_mode %}
+              <a href="#categories" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5 min-h-[44px]">
+                <span>ورود به فروشگاه mobit.ir</span>
+                <span aria-hidden="true">&larr;</span>
+              </a>
+              <a href="#consultation" class="scroll-to-consultation inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-DEFAULT bg-ae-surface-high/70 backdrop-blur-md border border-ae-border text-ae-text font-label text-label-lg transition-colors duration-state-change hover:border-ae-accent/40 min-h-[44px]">
+                <span>درخواست مشاوره خرید</span>
+              </a>
+              {% elif site_settings.shop_url %}
+              <a href="{{ site_settings.shop_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5 min-h-[44px]">
+                <span>ورود به فروشگاه mobit.ir</span>
+                <span aria-hidden="true">&larr;</span>
+              </a>
+              <a href="#consultation" class="scroll-to-consultation inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-DEFAULT bg-ae-surface-high/70 backdrop-blur-md border border-ae-border text-ae-text font-label text-label-lg transition-colors duration-state-change hover:border-ae-accent/40 min-h-[44px]">
+                <span>درخواست مشاوره خرید</span>
+              </a>
+              {% elif featured_products %}
+              <a href="#featured-products" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5 min-h-[44px]">
+                <span>مشاهده منتخب‌ها</span>
+              </a>
+              <a href="#consultation" class="scroll-to-consultation inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-DEFAULT bg-ae-surface-high/70 backdrop-blur-md border border-ae-border text-ae-text font-label text-label-lg transition-colors duration-state-change hover:border-ae-accent/40 min-h-[44px]">
+                <span>درخواست مشاوره خرید</span>
+              </a>
+              {% else %}
+              <a href="#consultation" class="scroll-to-consultation inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5 min-h-[44px]">
+                <span>درخواست مشاوره خرید</span>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Combo Showcase: 1 Bestselling Product Spotlight + 2x2 Authentic Mobit Trust Badges -->
+          <div id="hero-art-frame" class="col-span-12 lg:col-span-5 2xl:col-span-1 relative min-h-[380px] 2xl:aspect-[16/10] 2xl:max-h-[560px] w-full max-w-full min-w-0 rounded-lg bg-ae-surface/60 border border-ae-border flex flex-col justify-between gap-3 p-3.5 sm:p-5 2xl:p-6 overflow-hidden">
+            {% if not is_preview_mode and site_settings.hero_image %}
+              <div class="relative z-10 w-full h-full rounded-md overflow-hidden flex items-center justify-center">
+                <img src="{{ site_settings.hero_image.url }}" alt="فروشگاه اینترنتی مبیت — عصر ارتباط" class="w-full h-full object-cover rounded-md">
+              </div>
+            {% else %}
+              <!-- 1. Top: Single Bestselling Product Spotlight from mobit.ir -->
+              <div id="hero-spotlight-products" class="relative z-10 w-full">
+                {% if not is_preview_mode and bestseller_product %}
+                  <a href="{{ bestseller_product.resolved_url|default:site_settings.shop_url|default:'#featured-products' }}" {% if bestseller_product.is_external_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="hero-bento-card group rounded-md bg-white/10 border border-white/15 p-3 flex items-center gap-3.5 hover:bg-white/15 hover:border-white/30 transition-all">
+                    <div class="w-24 sm:w-28 aspect-[4/3] rounded bg-white p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                      {% if bestseller_product.display_image_url %}
+                      <img src="{{ bestseller_product.display_image_url }}" alt="{{ bestseller_product.title }}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-150">
+                      {% else %}
+                      <svg class="w-8 h-8 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                      {% endif %}
+                    </div>
+                    <div class="flex flex-col gap-1 min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-medium text-blue-200 truncate">{{ bestseller_product.brand }}</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-500/25 border border-blue-300/30 text-[10px] font-semibold text-blue-100 shrink-0">پرفروش‌ترین</span>
+                      </div>
+                      <span class="text-[13px] sm:text-[14px] font-semibold text-white line-clamp-2 leading-snug">{{ bestseller_product.title }}</span>
+                      <div class="flex items-center justify-between gap-2 pt-0.5">
+                        {% if bestseller_product.price %}
+                        <span class="text-[12px] font-semibold text-slate-200 tabular-nums truncate">{{ bestseller_product.price|persian_intcomma }} تومان</span>
+                        {% else %}
+                        <span class="text-[11px] text-slate-200 truncate">مشاهده قیمت در مبیت</span>
+                        {% endif %}
+                        <span class="text-[11px] font-medium text-blue-200 group-hover:text-white shrink-0">مشاهده در مبیت ←</span>
+                      </div>
+                    </div>
+                  </a>
+                {% else %}
+                  <div class="hero-bento-card rounded-md bg-white/10 border border-white/15 p-3 flex items-center gap-3.5">
+                    <div class="w-24 sm:w-28 aspect-[4/3] rounded bg-white/95 p-2 flex items-center justify-center text-neutral-400 shrink-0">
+                      <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                    </div>
+                    <div class="flex flex-col gap-1 min-w-0 flex-1">
+                      <span class="px-2 py-0.5 rounded bg-blue-500/25 border border-blue-300/30 text-[10px] font-semibold text-blue-100 w-fit">پرفروش‌ترین</span>
+                      <span class="text-[13px] font-semibold text-white truncate">[محصول پرفروش]</span>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- 2. Middle: 2x2 Real Mobit / Asre Ertebat Value Badges -->
+              <div id="hero-trust-bento" class="relative z-10 grid grid-cols-2 gap-2 w-full">
+                <div class="hero-trust-pill rounded-md bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded bg-white/15 text-blue-200 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[12px] font-bold text-white truncate">فعالیت از ۱۳۹۳</div>
+                    <div class="text-[10px] text-slate-300 truncate">فروش حضوری و آنلاین</div>
+                  </div>
+                </div>
+
+                <div class="hero-trust-pill rounded-md bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded bg-white/15 text-blue-200 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[12px] font-bold text-white truncate">۷ روز مهلت تست</div>
+                    <div class="text-[10px] text-slate-300 truncate">ضمانت اصالت کالا</div>
+                  </div>
+                </div>
+
+                <div class="hero-trust-pill rounded-md bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded bg-white/15 text-blue-200 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[12px] font-bold text-white truncate">ارسال سریع و ایمن</div>
+                    <div class="text-[10px] text-slate-300 truncate">پیک کرمان، پست و تیپاکس</div>
+                  </div>
+                </div>
+
+                <div class="hero-trust-pill rounded-md bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
+                  <span class="w-7 h-7 rounded bg-white/15 text-blue-200 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[12px] font-bold text-white truncate">امکان خرید اقساطی</div>
+                    <div class="text-[10px] text-slate-300 truncate">پشتیبانی و مشاوره خرید</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Bottom: 4 Category Chips (Direct gateways to mobit.ir categories or fallback) -->
+              <div id="hero-category-chips" class="relative z-10 w-full max-w-full grid grid-cols-2 md:flex md:flex-wrap items-center justify-center gap-2 2xl:gap-3 mt-auto shrink-0 pt-0.5">
+                {% for chip in hero_chips %}
+                  {% if chip.url %}
+                  <a href="{{ chip.url }}" {% if chip.is_external %}target="_blank" rel="noopener noreferrer"{% endif %} class="text-center px-2.5 py-1.5 rounded-full bg-ae-surface-high/80 backdrop-blur-md border border-ae-border font-label text-[13px] sm:text-label-md text-ae-text hover:border-ae-accent/50 hover:text-ae-accent-text transition-all whitespace-nowrap">{{ chip.label }}</a>
+                  {% else %}
+                  <span class="text-center px-2.5 py-1.5 rounded-full bg-ae-surface-high/80 backdrop-blur-md border border-ae-border font-label text-[13px] sm:text-label-md text-ae-text whitespace-nowrap">{{ chip.label }}</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Trust / Value Strip (overlapping hero bottom by ~40px) -->
+      {% if is_preview_mode or trust_points %}
+      <section class="relative z-20 max-w-[880px] mx-auto px-4 md:px-0 -mt-10" aria-label="مزایا">
+        <div class="rounded-lg bg-ae-surface/85 backdrop-blur-xl border border-ae-border px-4 sm:px-gutter-xl py-4 sm:py-gutter-md flex flex-wrap sm:flex-nowrap items-center justify-around gap-3 sm:gap-gutter-lg">
+          {% if is_preview_mode %}
+          <div class="flex flex-col sm:flex-row items-center text-center sm:text-right gap-2 sm:gap-gutter-sm flex-1 justify-center">
+            <span class="w-10 h-10 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5zM12 19h4a2 2 0 002-2"/></svg>
+            </span>
+            <span class="font-title text-[14px] sm:text-title-md text-ae-text whitespace-nowrap">مشاوره تخصصی خرید</span>
+          </div>
+          <div class="hidden sm:block h-6 w-px bg-ae-border shrink-0" aria-hidden="true"></div>
+          <div class="flex flex-col sm:flex-row items-center text-center sm:text-right gap-2 sm:gap-gutter-sm flex-1 justify-center">
+            <span class="w-10 h-10 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4M17 14H3l4 4"/></svg>
+            </span>
+            <span class="font-title text-[14px] sm:text-title-md text-ae-text whitespace-nowrap">استعلام قیمت روز</span>
+          </div>
+          {% else %}
+            {% for point in trust_points %}
+              <div class="flex flex-col sm:flex-row items-center text-center sm:text-right gap-2 sm:gap-gutter-sm min-w-[130px] flex-1 justify-center">
+                <span class="w-10 h-10 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text shrink-0">
+                  {% if point.key == 'consultation' %}
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5zM12 19h4a2 2 0 002-2"/></svg>
+                  {% elif point.key == 'inquiry' %}
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4M17 14H3l4 4"/></svg>
+                  {% elif point.key == 'shipping' %}
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+                  {% else %}
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  {% endif %}
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-[14px] sm:text-title-md text-ae-text whitespace-nowrap">{{ point.title }}</span>
+                  {% if point.text %}
+                  <span class="hidden lg:block text-[11px] text-ae-text-muted leading-tight">{{ point.text }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% if not forloop.last %}
+              <div class="hidden sm:block h-6 w-px bg-ae-border shrink-0" aria-hidden="true"></div>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 4. Categories (Direct Gateways to mobit.ir) -->
+      {% if is_preview_mode or categories %}
+      <section id="categories" class="aurora-container relative mt-section">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-gutter-lg">
+            <h2 class="font-headline text-headline-lg text-ae-text">
+              <span class="text-ae-accent-text">دسته‌بندی‌های</span> اصلی در مبیت
+            </h2>
+            {% if site_settings.shop_url and not is_preview_mode %}
+            <a href="{{ site_settings.shop_url }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-ae-accent-text hover:underline inline-flex items-center gap-1 font-medium">
+              <span>مشاهده تمام دسته‌ها در mobit.ir</span>
+              <span aria-hidden="true">&larr;</span>
+            </a>
+            {% endif %}
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
+            {% if is_preview_mode %}
+              {% for chip in hero_chips %}
+              <a href="#featured-products" class="min-h-[200px] rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-ae-accent/40">
+                <span class="w-14 h-14 rounded-md bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                </span>
+                <span class="font-title text-title-md text-ae-text">{{ chip.label }}</span>
+                <span class="font-label text-label-md text-ae-accent-text inline-flex items-center gap-1"><span>مشاهده در مبیت</span><span aria-hidden="true">&larr;</span></span>
+              </a>
+              {% endfor %}
+              <a href="#featured-products" class="col-span-2 md:col-span-1 min-h-[200px] rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-ae-accent/40">
+                <span class="w-14 h-14 rounded-md bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5z"/></svg>
+                </span>
+                <span class="font-title text-title-md text-ae-text">لوازم جانبی دیجیتال</span>
+                <span class="font-label text-label-md text-ae-accent-text inline-flex items-center gap-1"><span>مشاهده در مبیت</span><span aria-hidden="true">&larr;</span></span>
+              </a>
+            {% else %}
+              {% for cat in categories %}
+                {% if cat.target_url %}
+                <a href="{{ cat.target_url }}" {% if cat.is_external %}target="_blank" rel="noopener noreferrer"{% endif %} class="{% if forloop.last and categories|length == 5 %}col-span-2 md:col-span-1 {% endif %}min-h-[200px] rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-ae-accent/40">
+                  <span class="w-14 h-14 rounded-md bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text">
+                    {% if cat.slug == 'mobilephone' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                    {% elif cat.slug == 'computer-devices' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M9 16v1a1 1 0 001 1h4a1 1 0 001-1v-1"/></svg>
+                    {% elif cat.slug == 'smart-watch' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="14" rx="3"/><path d="M9 2h6M9 22h6"/></svg>
+                    {% elif cat.slug == 'game-console' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4m7-2h.01m3 0h.01"/></svg>
+                    {% else %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5z"/></svg>
+                    {% endif %}
+                  </span>
+                  <span class="font-title text-title-md text-ae-text">{{ cat.name }}</span>
+                  <span class="font-label text-label-md text-ae-accent-text inline-flex items-center gap-1">
+                    <span>{% if cat.is_external %}مشاهده در مبیت{% else %}مشاهده{% endif %}</span>
+                    <span aria-hidden="true">&larr;</span>
+                  </span>
+                </a>
+                {% else %}
+                <div class="{% if forloop.last and categories|length == 5 %}col-span-2 md:col-span-1 {% endif %}min-h-[200px] rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md">
+                  <span class="w-14 h-14 rounded-md bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text">
+                    {% if cat.slug == 'mobilephone' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                    {% elif cat.slug == 'computer-devices' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M9 16v1a1 1 0 001 1h4a1 1 0 001-1v-1"/></svg>
+                    {% elif cat.slug == 'smart-watch' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="14" rx="3"/><path d="M9 2h6M9 22h6"/></svg>
+                    {% elif cat.slug == 'game-console' %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4m7-2h.01m3 0h.01"/></svg>
+                    {% else %}
+                      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5z"/></svg>
+                    {% endif %}
+                  </span>
+                  <span class="font-title text-title-md text-ae-text">{{ cat.name }}</span>
+                </div>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 5. Curated 4-Item Showcase (Single Row — Funneling to mobit.ir) -->
+      {% if is_preview_mode or featured_products %}
+      <section id="featured-products" class="aurora-container relative mt-section">
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-gutter-lg flex-wrap gap-2">
+            <div>
+              <h2 class="font-headline text-headline-lg text-ae-text">
+                <span class="text-ae-accent-text">پیشنهادهای</span> منتخب مبیت
+              </h2>
+              <p class="text-xs sm:text-sm text-ae-text-muted mt-1">نمونه‌ای از محصولات پرفروش و محبوب در فروشگاه اینترنتی mobit.ir</p>
+            </div>
+            {% if is_preview_mode %}
+            <a href="#categories" class="text-xs sm:text-sm text-ae-accent-text hover:underline inline-flex items-center gap-1 font-medium">
+              <span>مشاهده همه کالاها در mobit.ir</span>
+              <span aria-hidden="true">&larr;</span>
+            </a>
+            {% elif featured_view_all_url %}
+            <a href="{{ featured_view_all_url }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-ae-accent-text hover:underline inline-flex items-center gap-1 font-medium">
+              <span>مشاهده همه کالاها در mobit.ir</span>
+              <span aria-hidden="true">&larr;</span>
+            </a>
+            {% endif %}
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-gutter-lg items-stretch">
+            {% if is_preview_mode %}
+              {% for i in "1234" %}
+              <article class="product-card h-full rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-3 sm:p-gutter-md flex flex-col gap-2 sm:gap-gutter-sm transition-colors duration-state-change hover:border-ae-accent/40">
+                <div class="product-img-box relative w-full aspect-[4/3] rounded-md border border-ae-border p-3 flex items-center justify-center text-neutral-400 overflow-hidden">
+                  <svg class="w-[42px] h-[42px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="14" y="10" width="8" height="10" rx="1.5"/><path d="M6 18h6"/></svg>
+                </div>
+                <span class="font-label text-label-md text-ae-text-muted">[برند]</span>
+                <h3 class="font-title text-[15px] sm:text-title-md text-ae-text min-h-[46px] sm:min-h-[52px]">[نام محصول]</h3>
+                <div class="pt-gutter-xs border-t border-ae-border mt-auto">
+                  {% if forloop.counter == 3 %}
+                  <span class="inline-block font-label text-[12px] sm:text-label-lg text-ae-text-muted">قیمت روز: استعلام بگیرید</span>
+                  {% else %}
+                  <span class="font-label text-[13px] sm:text-label-lg text-ae-text tabular-nums">[قیمت] تومان</span>
+                  {% endif %}
+                </div>
+                <div class="pt-1">
+                  <a href="#categories" class="product-card-btn w-full inline-flex items-center justify-center py-2 sm:py-2.5 px-2 sm:px-gutter-md rounded-DEFAULT bg-ae-surface border border-ae-accent-text/60 text-ae-accent-text hover:bg-ae-surface-high hover:border-ae-accent-text font-label text-[12px] sm:text-label-lg transition-colors duration-state-change min-h-[44px] whitespace-nowrap">
+                    <span>مشاهده در مبیت</span>
+                  </a>
+                </div>
+              </article>
+              {% endfor %}
+            {% else %}
+              {% for product in featured_products %}
+              <article class="product-card h-full rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-3 sm:p-gutter-md flex flex-col gap-2 sm:gap-gutter-sm transition-colors duration-state-change hover:border-ae-accent/40">
+                {% if product.resolved_url %}
+                <a href="{{ product.resolved_url }}" {% if product.is_external_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="group block text-right">
+                {% else %}
+                <div class="text-right">
+                {% endif %}
+                  <div class="product-img-box relative w-full aspect-[4/3] rounded-md border border-ae-border p-2 sm:p-3 flex items-center justify-center overflow-hidden transition-transform duration-state-change group-hover:scale-[1.02]">
+                    {% if product.display_image_url %}
+                    <img src="{{ product.display_image_url }}" alt="{% if product.alt_text %}{{ product.alt_text }}{% else %}{{ product.brand }} {{ product.title }}{% endif %}" width="400" height="300" class="w-full h-full object-contain" {% if forloop.counter <= 4 %}loading="eager" decoding="sync"{% else %}loading="lazy" decoding="async"{% endif %}>
+                    {% else %}
+                    <span class="text-neutral-400" aria-hidden="true">
+                      <svg class="w-[42px] h-[42px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="2"/><rect x="14" y="10" width="8" height="10" rx="1.5"/><path d="M6 18h6"/></svg>
+                    </span>
+                    {% endif %}
+                    {% if product.is_demo %}
+                    <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded text-[10px] font-label font-medium bg-neutral-900/60 text-white backdrop-blur-sm pointer-events-none select-none">نمونه</span>
+                    {% endif %}
+                  </div>
+                  {% if product.brand %}
+                  <span class="font-label text-label-md text-ae-text-muted mt-2 block">{{ product.brand }}</span>
+                  {% endif %}
+                  <h3 class="font-title text-[14px] sm:text-title-md text-ae-text min-h-[44px] sm:min-h-[52px] line-clamp-2 group-hover:text-ae-accent-text transition-colors">{{ product.title }}</h3>
+                {% if product.resolved_url %}
+                </a>
+                {% else %}
+                </div>
+                {% endif %}
+
+                <div class="pt-gutter-xs border-t border-ae-border mt-auto">
+                  {% if product.price %}
+                  <span class="font-label text-[13px] sm:text-label-lg text-ae-text tabular-nums font-bold">{{ product.price|persian_intcomma }} تومان</span>
+                  {% else %}
+                  <span class="inline-block font-label text-[12px] sm:text-label-lg text-ae-text-muted">قیمت روز: استعلام بگیرید</span>
+                  {% endif %}
+                </div>
+
+                <div class="pt-1">
+                  {% if product.resolved_url %}
+                  <a href="{{ product.resolved_url }}" {% if product.is_external_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="product-card-btn w-full inline-flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-2 sm:px-gutter-md rounded-DEFAULT bg-ae-surface border border-ae-accent-text/60 text-ae-accent-text hover:bg-ae-surface-high hover:border-ae-accent-text font-label text-[12px] sm:text-label-lg transition-colors duration-state-change min-h-[44px] whitespace-nowrap">
+                    <span>مشاهده در مبیت</span>
+                    <span aria-hidden="true">&larr;</span>
+                  </a>
+                  {% elif site_settings.normalized_whatsapp %}
+                  <a href="{{ site_settings.whatsapp_url }}?text={{ product.title|urlencode }}" target="_blank" rel="noopener noreferrer" class="product-card-btn w-full inline-flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-2 sm:px-gutter-md rounded-DEFAULT bg-ae-surface border border-ae-border text-ae-text hover:bg-ae-surface-high hover:border-ae-text-muted font-label text-[12px] sm:text-label-lg transition-colors duration-state-change min-h-[44px] whitespace-nowrap">
+                    <span>استعلام قیمت روز</span>
+                  </a>
+                  {% elif site_settings.phone %}
+                  <a href="{{ site_settings.phone_tel_url }}" class="product-card-btn w-full inline-flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-2 sm:px-gutter-md rounded-DEFAULT bg-ae-surface border border-ae-border text-ae-text hover:bg-ae-surface-high hover:border-ae-text-muted font-label text-[12px] sm:text-label-lg transition-colors duration-state-change min-h-[44px] whitespace-nowrap">
+                    <span>استعلام قیمت روز</span>
+                  </a>
+                  {% endif %}
+                </div>
+              </article>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 6. Optional Special-Offer Band -->
+      {% if is_preview_mode or special_offer %}
+      <section id="special-offer" class="aurora-container relative mt-section" aria-label="پیشنهاد ویژه">
+        <div class="relative z-10 rounded-xl bg-ae-surface/60 backdrop-blur-xl border border-ae-accent/40 px-4 sm:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+          {% if is_preview_mode %}
+          <span class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-ae-surface border border-dashed border-ae-border font-label text-label-md text-ae-text-muted" dir="ltr">optional, shown only when an offer is active</span>
+          {% endif %}
+
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center text-ae-accent-text shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h.01M3 11l9 9 9-9-7-7H5a2 2 0 00-2 2v5z"/></svg>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-ae-text">{% if is_preview_mode %}[عنوان پیشنهاد]{% else %}{{ special_offer.title }}{% endif %}</span>
+              {% if is_preview_mode %}
+              <span class="text-xs text-ae-text-muted font-medium mt-0.5">[نام محصول]</span>
+              {% elif special_offer.product %}
+              <span class="text-xs text-ae-text-muted font-medium mt-0.5">
+                {{ special_offer.product.title }}
+                {% if special_offer.product.price %} • {{ special_offer.product.price|persian_intcomma }} تومان{% endif %}
+              </span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div {% if not is_preview_mode %}id="countdownTimer" data-end-at="{{ special_offer.end_at|date:'c' }}"{% endif %} class="flex items-center gap-2 sm:gap-gutter-sm" aria-label="شمارش معکوس">
+            <div class="flex flex-col items-center">
+              <div id="timerSeconds" class="w-12 h-12 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center font-label text-label-lg text-ae-accent-text tabular-nums">{% if is_preview_mode %}[۰۰]{% else %}۰۰{% endif %}</div>
+              <span class="text-[11px] text-ae-text-muted mt-1 font-medium">ثانیه</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div id="timerMinutes" class="w-12 h-12 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center font-label text-label-lg text-ae-accent-text tabular-nums">{% if is_preview_mode %}[۰۰]{% else %}۰۰{% endif %}</div>
+              <span class="text-[11px] text-ae-text-muted mt-1 font-medium">دقیقه</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div id="timerHours" class="w-12 h-12 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center font-label text-label-lg text-ae-accent-text tabular-nums">{% if is_preview_mode %}[۰۰]{% else %}۰۰{% endif %}</div>
+              <span class="text-[11px] text-ae-text-muted mt-1 font-medium">ساعت</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div id="timerDays" class="w-12 h-12 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center font-label text-label-lg text-ae-accent-text tabular-nums">{% if is_preview_mode %}[۰۰]{% else %}۰۰{% endif %}</div>
+              <span class="text-[11px] text-ae-text-muted mt-1 font-medium">روز</span>
+            </div>
+          </div>
+
+          <a href="{% if is_preview_mode %}#categories{% elif special_offer.product and special_offer.product.buy_url %}{{ special_offer.product.buy_url }}{% elif site_settings.shop_url %}{{ site_settings.shop_url }}{% else %}#special-offer{% endif %}" {% if not is_preview_mode %}target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change min-h-[44px]">
+            <span>مشاهده پیشنهاد در مبیت</span>
+          </a>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 7. About Mobit / Asre Ertebat & Authentic Store Identity Card -->
+      {% if is_preview_mode or site_settings.about_text %}
+      <section id="about" class="aurora-container relative mt-section">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- About Text Column -->
+          <div class="lg:col-span-7 about-card rounded-xl bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-6 sm:p-8 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-ae-text">
+              درباره <span class="text-ae-accent-text">مبیت (عصر ارتباط)</span>
+            </h2>
+            {% if is_preview_mode %}
+            <p class="font-body text-body-lg text-ae-text-muted text-pretty">
+              [متن معرفی فروشگاه]
+            </p>
+            <div class="flex flex-col gap-3 pt-gutter-xs" aria-hidden="true">
+              <div class="h-3 w-full rounded-full bg-ae-surface-high border border-ae-border"></div>
+              <div class="h-3 w-11/12 rounded-full bg-ae-surface-high border border-ae-border"></div>
+              <div class="h-3 w-10/12 rounded-full bg-ae-surface-high border border-ae-border"></div>
+              <div class="h-3 w-8/12 rounded-full bg-ae-surface-high border border-ae-border"></div>
+            </div>
+            {% else %}
+            <div class="font-body text-body-md sm:text-body-lg text-ae-text-muted text-pretty leading-relaxed space-y-3">
+              {{ site_settings.about_text|linebreaks }}
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Store Identity, Official Channels & Visual Column -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            {% if not is_preview_mode and site_settings.about_image %}
+            <div class="h-[240px] rounded-xl bg-ae-surface/60 backdrop-blur-xl border border-ae-border overflow-hidden">
+              <img src="{{ site_settings.about_image.url }}" alt="فروشگاه عصر ارتباط — مبیت" class="w-full h-full object-cover">
+            </div>
+            {% endif %}
+
+            {% if is_preview_mode or site_settings.phone or site_settings.address or site_settings.email or site_settings.bale_url or site_settings.instagram_url or site_settings.working_hours or site_settings.enamad_html %}
+            <div class="about-card rounded-xl bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-6 space-y-4">
+              <h3 class="font-title text-title-md text-ae-text border-b border-ae-border pb-3">راه‌های ارتباطی و اطلاعات فروشگاه</h3>
+
+              {% if is_preview_mode %}
+              <div class="space-y-2.5 text-sm text-ae-text-muted">
+                <div>تلفن: [شماره تماس]</div>
+                <div>نشانی: [آدرس فروشگاه]</div>
+                <div>ایمیل: [ایمیل فروشگاه]</div>
+              </div>
+              {% else %}
+              <div class="space-y-3 text-sm text-ae-text-muted">
+                {% if site_settings.phone %}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-ae-text font-medium">تلفن پشتیبانی:</span>
+                  <a href="{{ site_settings.phone_tel_url }}" class="text-ae-accent-text hover:underline font-semibold tabular-nums" dir="ltr">{{ site_settings.phone|persian_digits }}</a>
+                </div>
+                {% endif %}
+                {% if site_settings.bale_url %}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-ae-text font-medium">پیام‌رسان بله:</span>
+                  <a href="{{ site_settings.bale_url }}" target="_blank" rel="noopener noreferrer" class="text-ae-accent-text hover:underline font-semibold" dir="ltr">ble.ir</a>
+                </div>
+                {% endif %}
+                {% if site_settings.whatsapp %}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-ae-text font-medium">واتساپ:</span>
+                  <a href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="text-[#1A9E4F] hover:underline font-semibold" dir="ltr">{{ site_settings.normalized_whatsapp }}</a>
+                </div>
+                {% endif %}
+                {% if site_settings.email %}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-ae-text font-medium">ایمیل:</span>
+                  <a href="mailto:{{ site_settings.email }}" class="text-ae-accent-text hover:underline font-medium" dir="ltr">{{ site_settings.email }}</a>
+                </div>
+                {% endif %}
+                {% if site_settings.instagram_url %}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-ae-text font-medium">اینستاگرام:</span>
+                  <a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="text-ae-accent-text hover:underline font-medium" dir="ltr">@mobit.ir</a>
+                </div>
+                {% endif %}
+                {% if site_settings.working_hours %}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-ae-text font-medium">ساعات پاسخگویی:</span>
+                  <span>{{ site_settings.working_hours|persian_digits }}</span>
+                </div>
+                {% endif %}
+                {% if site_settings.address %}
+                <div class="pt-2 border-t border-ae-border flex items-start gap-2">
+                  <span class="text-ae-text font-medium shrink-0">نشانی:</span>
+                  <span class="leading-relaxed">{{ site_settings.address }}</span>
+                </div>
+                {% endif %}
+              </div>
+              {% endif %}
+
+              {% if not is_preview_mode and site_settings.enamad_html %}
+              <div class="pt-3 border-t border-ae-border enamad-badge-box">
+                {{ site_settings.enamad_html|safe }}
+              </div>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 8. Brands Strip (shown only when active brands exist) -->
+      {% if is_preview_mode or brands %}
+      <section id="brands" class="aurora-container relative mt-section">
+        <div class="relative z-10">
+          <h2 class="font-headline text-headline-lg text-ae-text mb-gutter-lg">برندها</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+            {% if is_preview_mode %}
+            <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text">[نام برند]</span>
+            <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text">[نام برند]</span>
+            <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text">[نام برند]</span>
+            <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text">[نام برند]</span>
+            <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text">[نام برند]</span>
+            <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text">[نام برند]</span>
+            {% else %}
+              {% for brand in brands %}
+              <span class="py-3.5 px-gutter-md rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border text-center font-label text-label-lg text-ae-text hover:border-ae-accent/40 transition-colors">
+                {{ brand.name_fa|default:brand.name }}
+              </span>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 9. Customer Testimonials (Shown ONLY when real approved testimonials exist in DB) -->
+      {% if is_preview_mode or testimonials %}
+      <section id="testimonials" class="aurora-container relative mt-section">
+        <div class="relative z-10">
+          <h2 class="font-headline text-headline-lg text-ae-text text-center mb-gutter-lg">
+            دیدگاه <span class="text-ae-accent-text">مشتریان مبیت</span>
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            {% if is_preview_mode %}
+              {% for i in "123" %}
+              <div class="testimonial-card rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-6 flex flex-col justify-between gap-4">
+                <p class="font-body text-body-md text-ae-text-muted">[نظر مشتری تاییدشده]</p>
+                <div class="flex items-center justify-between text-xs text-ae-text-muted border-t border-ae-border pt-3">
+                  <span class="font-title text-ae-text">[نام مشتری]</span>
+                  <span>[شهر]</span>
+                </div>
+              </div>
+              {% endfor %}
+            {% else %}
+              {% for item in testimonials %}
+              <div class="testimonial-card rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border p-6 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center gap-1 text-amber-500 text-sm" aria-label="امتیاز {{ item.rating }} از ۵">
+                    <span>★</span>
+                    <span class="text-ae-text-muted text-xs font-medium">{{ item.rating|persian_digits }} / ۵</span>
+                  </div>
+                  <p class="font-body text-body-md text-ae-text-muted leading-relaxed">{{ item.text }}</p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-ae-text-muted border-t border-ae-border pt-3">
+                  <span class="font-title text-ae-text">{{ item.name }}</span>
+                  {% if item.city %}<span>{{ item.city }}</span>{% endif %}
+                </div>
+              </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 10. FAQ -->
+      {% if is_preview_mode or faqs %}
+      <section id="faq" class="relative max-w-[800px] mx-auto px-4 md:px-10 mt-section">
+        <div class="relative z-10">
+          <h2 class="font-headline text-headline-lg text-ae-text text-center mb-gutter-lg">سؤالات متداول</h2>
+
+          <div class="flex flex-col gap-gutter-md">
+            {% if is_preview_mode %}
+            <details open class="group rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none min-h-[44px]">
+                <span class="font-title text-title-md text-ae-text">نحوه دریافت مشاوره تخصصی قبل از خرید چگونه است؟</span>
+                <span class="material-symbols-outlined text-[22px] text-ae-text-muted transition-transform duration-state-change group-open:text-ae-accent-text group-open:rotate-180" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-ae-border flex flex-col gap-3" aria-hidden="true">
+                <div class="h-3 w-full rounded-full bg-ae-surface-high border border-ae-border"></div>
+                <div class="h-3 w-11/12 rounded-full bg-ae-surface-high border border-ae-border"></div>
+                <div class="h-3 w-8/12 rounded-full bg-ae-surface-high border border-ae-border"></div>
+              </div>
+            </details>
+            {% else %}
+              {% for faq in faqs %}
+              <details {% if forloop.first %}open{% endif %} class="group rounded-lg bg-ae-surface/60 backdrop-blur-xl border border-ae-border">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none min-h-[44px]">
+                  <span class="font-title text-title-md text-ae-text">{{ faq.question }}</span>
+                  <span class="material-symbols-outlined text-[22px] text-ae-text-muted transition-transform duration-state-change group-open:text-ae-accent-text group-open:rotate-180" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9l-7 7-7-7"/></svg>
+                  </span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-ae-border text-[15px] text-ae-text-muted leading-relaxed">
+                  {{ faq.answer|linebreaksbr }}
+                </div>
+              </details>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- 11. Inline Quick Consultation Section -->
+      <section id="consultation" class="aurora-container relative mt-section" aria-label="درخواست مشاوره خرید">
+        <div class="consultation-card relative z-10 rounded-xl bg-ae-surface/65 backdrop-blur-xl border border-ae-border p-6 sm:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ae-surface-high border border-ae-border text-xs font-label text-ae-accent-text">
+              مشاوره پیش از خرید
+            </span>
+            <h2 class="font-headline text-headline-lg text-ae-text">
+              برای انتخاب بهتر با <span class="text-ae-accent-text">کارشناسان عصر ارتباط</span> در تماس باشید
+            </h2>
+            <p class="font-body text-body-md text-ae-text-muted leading-relaxed">
+              اگر بین چند مدل گوشی یا لپ‌تاپ تردید دارید، شماره تماس خود را ثبت کنید تا با شما تماس بگیریم یا مستقیماً از طریق راه‌های زیر ارتباط بگیرید.
+            </p>
+
+            {% if is_preview_mode or site_settings.phone or site_settings.bale_url or site_settings.whatsapp or site_settings.instagram_url %}
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              {% if is_preview_mode %}
+              <a href="tel:03491002425" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-ae-text font-label text-sm min-h-[44px]">
+                <span>تماس تلفنی</span>
+              </a>
+              {% else %}
+                {% if site_settings.phone %}
+                <a href="{{ site_settings.phone_tel_url }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-ae-surface-high hover:border-ae-accent/50 border border-ae-border text-ae-text font-label text-sm transition min-h-[44px]">
+                  <svg class="w-4 h-4 text-ae-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <span dir="ltr" class="tabular-nums">{{ site_settings.phone|persian_digits }}</span>
+                </a>
+                {% endif %}
+                {% if site_settings.bale_url %}
+                <a href="{{ site_settings.bale_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-ae-surface-high hover:border-ae-accent/50 border border-ae-border text-ae-text font-label text-sm transition min-h-[44px]">
+                  <span>پیام‌رسان بله</span>
+                </a>
+                {% endif %}
+                {% if site_settings.whatsapp %}
+                <a href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-ae-surface-high hover:border-ae-accent/50 border border-ae-border text-ae-text font-label text-sm transition min-h-[44px]">
+                  <span>واتساپ</span>
+                </a>
+                {% endif %}
+                {% if site_settings.instagram_url %}
+                <a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-ae-surface-high hover:border-ae-accent/50 border border-ae-border text-ae-text font-label text-sm transition min-h-[44px]">
+                  <span>اینستاگرام</span>
+                </a>
+                {% endif %}
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="consultationFormMessage" class="hidden mb-4 p-3 rounded-lg border text-sm text-center"></div>
+
+            <form id="consultationForm" action="{% url 'landing:consultation_request' %}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {% csrf_token %}
+              <!-- Honeypot -->
+              <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+
+              <div>
+                <label for="consultFullName" class="block text-xs font-medium text-ae-text mb-1">نام و نام خانوادگی <span class="text-rose-500">*</span></label>
+                <input id="consultFullName" type="text" name="full_name" required maxlength="120" placeholder="مثال: علی رضایی" class="w-full py-2.5 px-3 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-ae-text text-sm focus:outline-none focus:border-ae-accent">
+              </div>
+
+              <div>
+                <label for="consultPhone" class="block text-xs font-medium text-ae-text mb-1">شماره تماس / موبایل <span class="text-rose-500">*</span></label>
+                <input id="consultPhone" type="tel" name="phone_number" required placeholder="09123456789" dir="ltr" class="w-full py-2.5 px-3 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-ae-text text-sm focus:outline-none focus:border-ae-accent text-right">
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="consultInterest" class="block text-xs font-medium text-ae-text mb-1">کالای مورد نظر یا زمینه مشاوره</label>
+                <input id="consultInterest" type="text" name="product_interest" maxlength="200" placeholder="مثال: راهنمایی خرید گوشی سامسونگ یا لپ‌تاپ" class="w-full py-2.5 px-3 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-ae-text text-sm focus:outline-none focus:border-ae-accent">
+              </div>
+
+              <div class="sm:col-span-2 flex items-center gap-2 pt-1">
+                <input type="checkbox" name="consent" id="consultationConsent" required class="rounded text-ae-accent focus:ring-ae-accent w-4 h-4 cursor-pointer">
+                <label for="consultationConsent" class="text-xs text-ae-text-muted cursor-pointer select-none">
+                  با برقراری تماس کارشناسان فروشگاه عصر ارتباط (مبیت) جهت راهنمایی خرید موافقم.
+                </label>
+              </div>
+
+              <div class="sm:col-span-2 pt-1">
+                <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-sm transition font-bold shadow-sm min-h-[44px]">
+                  ثبت درخواست مشاوره
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Contact Buttons (Desktop & Tablet) -->
+    {% if not is_preview_mode and site_settings.phone or not is_preview_mode and site_settings.whatsapp or not is_preview_mode and site_settings.bale_url %}
+    <div id="floatingContactButtons" class="hidden md:flex fixed bottom-6 left-6 z-40 flex-col gap-3 transition-all duration-300">
+      {% if site_settings.whatsapp %}
+      <a href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-ae-surface-high border border-ae-border text-[#1A9E4F] flex items-center justify-center shadow-2xl hover:border-ae-text-muted transition hover:scale-105" aria-label="واتساپ">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.57 4.187 1.564 5.941l-1.637 5.981 6.136-1.61c1.701.928 3.654 1.455 5.737 1.455 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
+      </a>
+      {% endif %}
+      {% if site_settings.bale_url %}
+      <a href="{{ site_settings.bale_url }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-ae-surface-high border border-ae-border text-ae-accent-text flex items-center justify-center shadow-2xl hover:border-ae-accent transition hover:scale-105" aria-label="پیام‌رسان بله">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      </a>
+      {% endif %}
+      {% if site_settings.phone %}
+      <a href="{{ site_settings.phone_tel_url }}" class="w-12 h-12 rounded-full bg-ae-surface-high border border-ae-border text-ae-accent-text flex items-center justify-center shadow-2xl hover:border-ae-accent transition hover:scale-105" aria-label="تماس تلفنی">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Mobile Sticky Bottom Bar (Below 768px) with integrated action buttons -->
+    {% if is_preview_mode or site_settings.shop_url or site_settings.phone or site_settings.whatsapp or site_settings.bale_url %}
+    <div id="mobileStickyBar" class="mobile-bar-hidden fixed bottom-0 inset-x-0 z-40 p-2.5 bg-ae-surface/95 backdrop-blur-xl border-t border-ae-border md:hidden flex items-center gap-2">
+      {% if site_settings.phone %}
+      <a href="{{ site_settings.phone_tel_url }}" class="mobile-action-btn min-h-[44px] min-w-[44px] px-3 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-ae-accent-text flex items-center justify-center shrink-0 shadow-sm" aria-label="تماس تلفنی">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      </a>
+      {% endif %}
+      {% if site_settings.whatsapp %}
+      <a href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="mobile-action-btn min-h-[44px] min-w-[44px] px-3 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-[#1A9E4F] flex items-center justify-center shrink-0 shadow-sm" aria-label="واتساپ">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.57 4.187 1.564 5.941l-1.637 5.981 6.136-1.61c1.701.928 3.654 1.455 5.737 1.455 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
+      </a>
+      {% elif site_settings.bale_url %}
+      <a href="{{ site_settings.bale_url }}" target="_blank" rel="noopener noreferrer" class="mobile-action-btn min-h-[44px] min-w-[44px] px-3 rounded-DEFAULT bg-ae-surface-high border border-ae-border text-ae-accent-text flex items-center justify-center shrink-0 shadow-sm" aria-label="پیام‌رسان بله">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      </a>
+      {% endif %}
+      {% if is_preview_mode %}
+      <a href="#categories" class="mobile-store-btn flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-[13px] sm:text-label-lg shadow-md truncate">
+        <span>ورود به فروشگاه</span>
+      </a>
+      {% elif site_settings.shop_url %}
+      <a href="{{ site_settings.shop_url }}" target="_blank" rel="noopener noreferrer" class="mobile-store-btn flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-DEFAULT bg-ae-accent hover:bg-ae-accent-hover text-ae-on-accent font-label text-[13px] sm:text-label-lg shadow-md truncate">
+        <span>ورود به فروشگاه mobit.ir</span>
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Mobile Menu Drawer (< 768px) -->
+    <div id="mobileMenuBackdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden transition-opacity md:hidden"></div>
+    <aside id="mobileMenuDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-ae-surface border-l border-ae-border p-5 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-ae-border">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-DEFAULT bg-[#0B4A9A] text-white flex items-center justify-center font-bold text-xs">ع</span>
+            <span class="font-title text-sm text-ae-text">منوی مبیت (عصر ارتباط)</span>
+          </div>
+          <button type="button" id="mobileMenuClose" class="p-1 rounded-lg text-ae-text-muted hover:text-ae-text transition" aria-label="بستن منو">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <nav class="py-4">
+          <ul class="flex flex-col gap-3 font-label text-sm text-ae-text">
+            {% if is_preview_mode or categories %}
+            <li><a href="#categories" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">دسته‌بندی‌های کالا</a></li>
+            {% endif %}
+            {% if is_preview_mode %}
+            <li><a href="#featured-products" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">منتخب‌های مبیت</a></li>
+            <li><a href="#about" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">درباره مبیت</a></li>
+            {% else %}
+              {% for nav_link in nav_section_links %}
+              <li><a href="{{ nav_link.url }}" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">{{ nav_link.title }}</a></li>
+              {% endfor %}
+            {% endif %}
+            {% if is_preview_mode or faqs %}
+            <li><a href="#faq" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">سؤالات متداول</a></li>
+            {% endif %}
+            <li><a href="#consultation" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">درخواست مشاوره خرید</a></li>
+            {% if privacy_page and privacy_page.is_active %}
+            <li><a href="{% url 'landing:privacy' %}" class="flex items-center gap-2 py-1.5 hover:text-ae-accent-text transition">حریم خصوصی</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-ae-border flex flex-col gap-2.5">
+        {% if site_settings.shop_url %}
+        <a href="{{ site_settings.shop_url }}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-DEFAULT bg-ae-accent text-ae-on-accent font-label text-xs flex items-center justify-center font-bold">
+          ورود به فروشگاه mobit.ir
+        </a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <!-- 12. Footer -->
+    <footer class="relative mt-section w-full border-t border-ae-border">
+      <div class="aurora-container pt-gutter-xl pb-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-lg">
+          <!-- Store Brand & Identity -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-8 h-8 rounded-DEFAULT bg-[#0B4A9A] text-white flex items-center justify-center font-headline text-headline-md font-bold shadow-sm shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </span>
+              <span class="font-title text-title-md text-ae-text">فروشگاه عصر ارتباط (مبیت)</span>
+            </div>
+            {% if is_preview_mode %}
+            <div class="h-3 w-4/5 rounded-full bg-ae-surface-high border border-ae-border" aria-hidden="true"></div>
+            {% else %}
+            <p class="font-body text-body-md text-ae-text-muted leading-relaxed">
+              فروشگاه اینترنتی مبیت (عصر ارتباط)؛ گوشی، لپ‌تاپ، ساعت هوشمند، کنسول بازی و لوازم جانبی دیجیتال.
+            </p>
+            <p class="text-xs text-ae-text-faint mt-1">
+              فروشگاه آنلاین رسمی:
+              <a href="{{ site_settings.shop_url|default:'https://www.mobit.ir' }}" target="_blank" rel="noopener noreferrer" class="text-ae-accent-text hover:underline font-semibold">mobit.ir</a>
+            </p>
+            {% endif %}
+          </div>
+
+          <!-- Store Contact & Working Hours -->
+          <div class="md:col-span-4 flex flex-col gap-2 text-sm text-ae-text-muted">
+            <h3 class="font-title text-ae-text text-[15px] mb-1">اطلاعات فروشگاه</h3>
+            {% if site_settings.phone %}
+            <div class="flex items-center gap-2">
+              <span class="text-ae-accent-text">تلفن:</span>
+              <a href="{{ site_settings.phone_tel_url }}" class="hover:text-ae-text transition font-medium tabular-nums" dir="ltr">{{ site_settings.phone|persian_digits }}</a>
+            </div>
+            {% endif %}
+            {% if site_settings.working_hours %}
+            <div class="flex items-center gap-2">
+              <span class="text-ae-accent-text">ساعات کاری:</span>
+              <span>{{ site_settings.working_hours|persian_digits }}</span>
+            </div>
+            {% endif %}
+            {% if site_settings.address %}
+            <div class="flex items-start gap-2">
+              <span class="text-ae-accent-text shrink-0">نشانی:</span>
+              <span class="leading-relaxed">{{ site_settings.address }}</span>
+            </div>
+            {% endif %}
+            {% if site_settings.email %}
+            <div class="flex items-center gap-2">
+              <span class="text-ae-accent-text">ایمیل:</span>
+              <a href="mailto:{{ site_settings.email }}" class="hover:text-ae-text transition font-medium" dir="ltr">{{ site_settings.email }}</a>
+            </div>
+            {% endif %}
+            {% if site_settings.bale_url %}
+            <div class="flex items-center gap-2">
+              <span class="text-ae-accent-text">بله:</span>
+              <a href="{{ site_settings.bale_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-ae-text transition font-medium" dir="ltr">ble.ir</a>
+            </div>
+            {% endif %}
+            {% if site_settings.instagram_url %}
+            <div class="flex items-center gap-2">
+              <span class="text-ae-accent-text">اینستاگرام:</span>
+              <a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-ae-text transition font-medium" dir="ltr">@mobit.ir</a>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Quick Navigation Links & Badges -->
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <h3 class="font-title text-ae-text text-[15px] mb-1">دسترسی سریع</h3>
+            <ul class="flex flex-col gap-2">
+              {% if is_preview_mode or categories %}
+              <li><a href="#categories" class="font-body text-sm text-ae-text-muted hover:text-ae-text transition">دسته‌بندی‌ها</a></li>
+              {% endif %}
+              {% if is_preview_mode %}
+              <li><a href="#featured-products" class="font-body text-sm text-ae-text-muted hover:text-ae-text transition">منتخب‌های مبیت</a></li>
+              {% else %}
+                {% for nav_link in nav_section_links %}
+                <li><a href="{{ nav_link.url }}" class="font-body text-sm text-ae-text-muted hover:text-ae-text transition">{{ nav_link.title }}</a></li>
+                {% endfor %}
+              {% endif %}
+              {% if is_preview_mode or faqs %}
+              <li><a href="#faq" class="font-body text-sm text-ae-text-muted hover:text-ae-text transition">سؤالات متداول</a></li>
+              {% endif %}
+              <li><a href="#consultation" class="font-body text-sm text-ae-text-muted hover:text-ae-text transition">درخواست مشاوره</a></li>
+              {% if not is_preview_mode and privacy_page and privacy_page.is_active %}
+              <li><a href="{% url 'landing:privacy' %}" class="font-body text-sm text-ae-text-muted hover:text-ae-text transition">حریم خصوصی</a></li>
+              {% endif %}
+            </ul>
+
+            {% if site_settings.enamad_html %}
+            <div class="mt-2 enamad-badge-box">
+              {{ site_settings.enamad_html|safe }}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-ae-border flex flex-col sm:flex-row items-center justify-between text-ae-text-muted text-[13px] gap-2">
+          {% if is_preview_mode %}
+          <div class="h-3 w-64 rounded-full bg-ae-surface-high border border-ae-border" aria-hidden="true"></div>
+          {% else %}
+          <span>تمامی حقوق متعلق به فروشگاه عصر ارتباط (mobit.ir) می‌باشد. © {% current_jalali_year %}</span>
+          {% if privacy_page and privacy_page.is_active %}
+          <a href="{% url 'landing:privacy' %}" class="hover:text-ae-text transition-colors">حریم خصوصی</a>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="{% static 'landing/js/aurora-glass.js' %}?v=6.0" defer></script>
+</body>
+</html>

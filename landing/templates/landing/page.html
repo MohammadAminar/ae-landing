@@ -1,0 +1,52 @@
+{% load static humanize landing_tags %}<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth" data-theme="{{ site_settings.effective_theme|default:'light' }}" data-accent="{{ site_settings.effective_accent_preset|default:'blue' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ page.title }} — عصر ارتباط</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'landing/images/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'landing/css/vazirmatn.css' %}?v=5.0">
+  <link rel="stylesheet" href="{% static 'landing/css/tailwind.min.css' %}?v=5.0">
+  <link rel="stylesheet" href="{% static 'landing/css/aurora-glass.css' %}?v=5.0">
+</head>
+<body class="min-h-screen bg-ae-base text-ae-text font-body antialiased selection:bg-ae-accent/30 selection:text-ae-text">
+  <header id="site-header" class="border-b border-ae-border bg-ae-surface/80 backdrop-blur-xl">
+    <div class="aurora-container flex items-center justify-between py-4">
+      <a href="{% url 'landing:home' %}" class="inline-flex items-center gap-gutter-sm select-none">
+        <span class="w-9 h-9 rounded-DEFAULT bg-ae-surface-high border border-ae-border flex items-center justify-center font-headline text-headline-md text-ae-accent-text">ع</span>
+        <span class="font-title text-title-md text-ae-text">عصر ارتباط</span>
+      </a>
+      <a href="{% url 'landing:home' %}" class="text-sm font-bold text-ae-accent-text hover:underline flex items-center gap-1.5">
+        <span aria-hidden="true">&rarr;</span>
+        <span>بازگشت به صفحه اصلی</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <article class="rounded-2xl bg-ae-surface/80 backdrop-blur-xl border border-ae-border p-6 sm:p-10 space-y-6">
+      <header class="border-b border-ae-border pb-4">
+        <h1 class="font-headline text-2xl sm:text-3xl text-ae-text leading-tight">
+          {{ page.title }}
+        </h1>
+        {% if page.updated_at %}
+        <span class="text-xs text-ae-text-muted mt-2 block">
+          آخرین بروزرسانی: {{ page.updated_at|jalali_date:"text" }}
+        </span>
+        {% endif %}
+      </header>
+
+      <div class="max-w-none text-ae-text-muted leading-relaxed text-sm sm:text-base space-y-4">
+        {{ page.content|linebreaks }}
+      </div>
+
+      <footer class="pt-6 border-t border-ae-border flex items-center justify-between">
+        <a href="{% url 'landing:home' %}" class="inline-flex items-center gap-1.5 text-sm font-bold text-ae-accent-text hover:underline">
+          <span aria-hidden="true">&rarr;</span>
+          <span>بازگشت به صفحه اصلی</span>
+        </a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

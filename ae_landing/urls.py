@@ -14,13 +14,17 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+import os
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+# Configurable admin URL (default changed from 'admin/' to 'ae-panel/')
+ADMIN_PATH = os.getenv('DJANGO_ADMIN_URL', 'ae-panel/').strip('/') + '/'
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(ADMIN_PATH, admin.site.urls),
     path('', include('landing.urls')),
 ]
 

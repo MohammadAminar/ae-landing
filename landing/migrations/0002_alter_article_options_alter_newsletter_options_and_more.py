@@ -12,11 +12,11 @@ class Migration(migrations.Migration):
     operations = [
         migrations.AlterModelOptions(
             name='article',
-            options={'ordering': ['-created_at', '-id'], 'verbose_name': 'مقاله و راهنمای خرید', 'verbose_name_plural': 'مقالات مجله مبیت (Mobit Mag)'},
+            options={'ordering': ['-created_at', '-id'], 'verbose_name': 'مقاله و راهنمای خرید', 'verbose_name_plural': 'مقالات مجله عصر ارتباط'},
         ),
         migrations.AlterModelOptions(
             name='newsletter',
-            options={'ordering': ['-created_at'], 'verbose_name': 'عضو خبرنامه', 'verbose_name_plural': 'اعضای خبرنامه مبیت'},
+            options={'ordering': ['-created_at'], 'verbose_name': 'عضو خبرنامه', 'verbose_name_plural': 'اعضای خبرنامه عصر ارتباط'},
         ),
         migrations.RemoveField(
             model_name='product',
@@ -85,7 +85,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='article',
             name='author',
-            field=models.CharField(default='تحریریه مجله مبیت', max_length=100, verbose_name='نویسنده'),
+            field=models.CharField(default='تحریریه عصر ارتباط', max_length=100, verbose_name='نویسنده'),
         ),
         migrations.AlterField(
             model_name='article',
@@ -105,12 +105,12 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='category',
             name='color_class',
-            field=models.CharField(choices=[('blue', 'آبی مبیت'), ('orange', 'نارنجی/مرجانی'), ('purple', 'بنفش'), ('emerald', 'سبز زمردی'), ('rose', 'قرمز شگفت\u200cانگیز'), ('amber', 'کهربایی'), ('cyan', 'فیروزه\u200cای')], default='blue', max_length=50, verbose_name='تم رنگی کارت'),
+            field=models.CharField(choices=[('blue', 'آبی عصر ارتباط'), ('orange', 'نارنجی/مرجانی'), ('purple', 'بنفش'), ('emerald', 'سبز زمردی'), ('rose', 'قرمز شگفت\u200cانگیز'), ('amber', 'کهربایی'), ('cyan', 'فیروزه\u200cای')], default='blue', max_length=50, verbose_name='تم رنگی کارت'),
         ),
         migrations.AlterField(
             model_name='product',
             name='badge',
-            field=models.CharField(blank=True, max_length=80, verbose_name='برچسب کارت (مثلاً پرفروش مبیت، ارسال فوری)'),
+            field=models.CharField(blank=True, max_length=80, verbose_name='برچسب کارت (مثلاً پرفروش عصر ارتباط، ارسال فوری)'),
         ),
         migrations.AlterField(
             model_name='product',
@@ -125,12 +125,12 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='product',
             name='is_deal',
-            field=models.BooleanField(default=False, verbose_name='شکار تخفیف و پیشنهاد شگفت\u200cانگیز مبیت'),
+            field=models.BooleanField(default=False, verbose_name='پیشنهاد شگفت\u200cانگیز عصر ارتباط'),
         ),
         migrations.AlterField(
             model_name='product',
             name='is_featured',
-            field=models.BooleanField(default=False, verbose_name='پرفروش\u200cترین\u200cهای مبیت'),
+            field=models.BooleanField(default=False, verbose_name='پرفروش\u200cترین\u200cهای عصر ارتباط'),
         ),
         migrations.AlterField(
             model_name='product',
@@ -150,6 +150,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='product',
             name='warranty',
-            field=models.CharField(default='گارانتی ۱۸ ماهه معتبر شرکتی + ضمانت طلایی مبیت', max_length=150, verbose_name='گارانتی'),
+            field=models.CharField(default='گارانتی ۱۸ ماهه معتبر شرکتی', max_length=150, verbose_name='گارانتی'),
         ),
     ]

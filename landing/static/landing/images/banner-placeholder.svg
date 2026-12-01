@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)" />
+  <rect x="20" y="20" width="760" height="360" rx="16" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 8" />
+  <g transform="translate(400, 180)" text-anchor="middle">
+    <!-- Image Icon -->
+    <path d="M-24 -40 h48 c6.6 0 12 5.4 12 12 v40 c0 6.6 -5.4 12 -12 12 h-48 c-6.6 0 -12 -5.4 -12 -12 v-40 c0 -6.6 5.4 -12 12 -12 z" fill="none" stroke="#64748b" stroke-width="3" />
+    <circle cx="-10" cy="-22" r="5" fill="#64748b" />
+    <path d="M-30 18 l18 -22 l14 16 l12 -14 l16 20" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text y="60" fill="#94a3b8" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="bold">تصویر بنر</text>
+  </g>
+</svg>

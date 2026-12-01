@@ -1,0 +1,118 @@
+{% load landing_tags %}
+<div class="product-card p-4 justify-between group flex flex-col h-full bg-white border border-slate-200 rounded-2xl">
+  
+  <div>
+    <!-- Category & Optional Badge (Fixed height so chip variations don't shift layout) -->
+    <div class="h-8 flex items-center justify-between gap-2 mb-2 overflow-hidden">
+      <span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md shrink-0">
+        {{ product.category.name }}
+      </span>
+      {% if product.badge %}
+      <span class="text-xs font-bold text-[#034694] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100 truncate max-w-[60%]">
+        {{ product.badge }}
+      </span>
+      {% endif %}
+    </div>
+
+    <!-- Product Image (Fixed height area with simple category icon placeholder if no image) -->
+    <div class="w-full h-48 flex-shrink-0 flex items-center justify-center my-3 overflow-hidden relative rounded-xl bg-slate-50 border border-slate-100">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-img h-full max-w-full object-contain p-2" loading="lazy">
+      {% else %}
+      <div class="flex items-center justify-center w-full h-full text-slate-400 bg-slate-50" aria-hidden="true">
+        {% if product.category.slug == "mobilephone" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+          <line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+        {% elif product.category.slug == "computer-devices" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+        </svg>
+        {% elif product.category.slug == "smart-watch" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7"/>
+          <polyline points="12 9 12 12 13.5 13.5"/>
+          <path d="M16.51 17.35l-.85 3.83a2 2 0 0 1-2 1.82H10.34a2 2 0 0 1-2-1.82l-.85-3.83m.85-10.7l.85-3.83A2 2 0 0 1 10.34 1h3.32a2 2 0 0 1 2 1.82l.85 3.83"/>
+        </svg>
+        {% elif product.category.slug == "game-console" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/>
+          <line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/>
+          <rect width="20" height="12" x="2" y="6" rx="6"/>
+        </svg>
+        {% elif product.category.slug == "tablets-readers" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
+          <line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+        {% elif product.category.slug == "powerbank" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <rect width="16" height="12" x="2" y="6" rx="2"/>
+          <path d="M22 10v4"/>
+        </svg>
+        {% elif product.category.slug == "headphones" %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+        </svg>
+        {% else %}
+        <svg class="w-12 h-12 text-slate-300 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Brand -->
+    <div class="mb-1">
+      <span class="text-sm font-bold text-slate-600">{{ product.brand }}</span>
+    </div>
+
+    <!-- Title -->
+    <h3 class="font-extrabold text-sm text-slate-900 line-clamp-2 leading-relaxed group-hover:text-[#034694] transition" title="{{ product.title }}">
+      {{ product.title }}
+    </h3>
+
+    <!-- Warranty Pill (Only displayed when filled) -->
+    {% if product.warranty_text %}
+    <div class="mt-2 text-xs font-medium text-slate-600 flex items-center gap-1.5 min-h-[20px]">
+      <svg class="w-4 h-4 text-[#034694] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+      </svg>
+      <span class="line-clamp-1">{{ product.warranty_text }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Price & Inquiry Action Footer -->
+  <div class="mt-4 pt-3 border-t border-slate-100">
+    <div class="flex items-center justify-between min-h-[28px] mb-2">
+      {% if product.price %}
+      <div class="text-sm font-black text-slate-900">
+        {{ product.price|persian_intcomma }}
+        <span class="text-xs font-normal text-slate-600">تومان</span>
+      </div>
+      {% else %}
+      <div class="text-sm font-bold text-slate-700">
+        قیمت روز: استعلام بگیرید
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Inquiry CTA Button -->
+    <div class="mt-2">
+      <a 
+        href="#consultation" 
+        class="inquiry-btn w-full py-2.5 bg-blue-50 hover:bg-[#034694] text-[#034694] hover:text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 border border-blue-200 hover:border-[#034694] group/btn"
+        data-product-title="{{ product.title }}"
+      >
+        <svg class="w-4 h-4 text-[#034694] group-hover/btn:text-white transition flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        <span>استعلام قیمت و مشاوره</span>
+      </a>
+    </div>
+  </div>
+</div>

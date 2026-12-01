@@ -1,0 +1,2 @@
+name,brand,category_slug,buy_url,price,is_featured,sort_order,image_filename,image_url,alt_text
+[نام محصول],[برند],mobilephone,https://example.com/product,15000000,true,1,sample.webp,https://cdn2.mobit.ir/mobit/product/sample.jpg,[متن جایگزین تصویر]

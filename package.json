@@ -1,0 +1,11 @@
+{
+  "name": "ae_landing",
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "tailwindcss -i landing/static/landing/css/tailwind-input.css -o landing/static/landing/css/tailwind.min.css --minify && tailwindcss -i landing/static/landing/css/tailwind-input.css -o landing/static/landing/css/aurora-tailwind.css --minify",
+    "watch:css": "tailwindcss -i landing/static/landing/css/tailwind-input.css -o landing/static/landing/css/tailwind.min.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

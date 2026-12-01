@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عصر ارتباط — فروشگاه کالای دیجیتال</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'aurora-blue': '#38BDF8',
+        'aurora-violet': '#8B5CF6',
+        'aurora-teal': '#2DD4BF',
+        'coral-glow': '#FF5E7E',
+        'dark-primary': '#FF5E7E',
+        'dark-on-primary': '#2B000D',
+        'dark-primary-container': '#B32349',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#004C69',
+        'dark-on-secondary-container': '#C4E7FF',
+        'dark-tertiary': '#D0BCFF',
+        'dark-on-tertiary': '#3C0091',
+        'dark-tertiary-container': '#5516BE',
+        'dark-on-tertiary-container': '#E9DDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0F131E',
+        'dark-on-background': '#DFE2F2',
+        'dark-surface': '#0F131E',
+        'dark-surface-dim': '#0A0E19',
+        'dark-surface-bright': '#262A36',
+        'dark-surface-container-lowest': '#0A0E19',
+        'dark-surface-container-low': '#171B27',
+        'dark-surface-container': '#1B1F2B',
+        'dark-surface-container-high': '#262A36',
+        'dark-surface-container-highest': '#313441',
+        'dark-on-surface': '#EEF0FF',
+        'dark-on-surface-variant': '#A7ABBA',
+        'dark-outline': '#434653',
+        'dark-outline-variant': '#2C303C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '88px',
+        'section-mobile': '52px',
+        'page-margin': '40px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-dark-surface text-dark-on-surface font-body antialiased overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="relative w-full max-w-[1440px] mx-auto px-page-margin pt-gutter-lg pb-gutter-xl">
+
+    <!-- 1. Floating Header Bar -->
+    <header class="relative z-30 max-w-[1240px] mx-auto">
+      <div class="flex items-center justify-between px-gutter-lg py-3.5 rounded-xl bg-dark-surface-container-low/75 backdrop-blur-xl border border-dark-outline/40">
+        <a href="#" class="inline-flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-aurora-blue/30 via-aurora-violet/30 to-aurora-teal/30 border border-aurora-blue/40 flex items-center justify-center font-headline text-headline-md text-dark-on-surface">ع</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">عصر ارتباط</span>
+        </a>
+
+        <nav aria-label="منوی اصلی">
+          <ul class="flex items-center gap-gutter-xl">
+            <li><a href="#categories" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">دسته‌بندی‌ها</a></li>
+            <li><a href="#featured-products" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">محصولات منتخب</a></li>
+            <li><a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">سؤالات متداول</a></li>
+          </ul>
+        </nav>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#store-entry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5">
+          <span data-design-text-token="label-lg">ورود به فروشگاه</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero -->
+      <section class="relative max-w-[1240px] mx-auto mt-gutter-lg" aria-label="بخش معرفی">
+        <!-- Aurora Backdrop -->
+        <div class="pointer-events-none absolute -inset-x-10 -top-12 -bottom-10 overflow-hidden" aria-hidden="true">
+          <div class="absolute top-0 right-12 w-96 h-96 rounded-full bg-aurora-blue/20 blur-3xl"></div>
+          <div class="absolute top-16 left-20 w-[420px] h-[420px] rounded-full bg-aurora-violet/20 blur-3xl"></div>
+          <div class="absolute bottom-0 right-1/3 w-80 h-80 rounded-full bg-aurora-teal/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-12 gap-gutter-xl items-center px-gutter-xl pt-12 pb-20 rounded-xl bg-dark-surface-container-low/55 backdrop-blur-xl border border-dark-outline/40">
+          <div class="col-span-7 flex flex-col items-start gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-dark-surface-container/70 border border-aurora-blue/30 font-label text-label-md text-dark-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-md">فروشگاه عصر ارتباط</span>
+            </span>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance">
+              <span class="bg-gradient-to-l from-aurora-blue via-aurora-violet to-aurora-teal bg-clip-text text-transparent">گوشی، لپ‌تاپ، ساعت هوشمند و کنسول بازی</span>، یکجا در عصر ارتباط
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-xl text-pretty">
+              کالای دیجیتال مورد نظرتان را انتخاب کنید و از فروشگاه خرید کنید.
+            </p>
+
+            <div class="flex items-center gap-gutter-md pt-gutter-sm">
+              <a href="#featured-products" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-95 hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg">مشاهده محصولات</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </a>
+              <a href="#store-entry" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-DEFAULT bg-dark-surface-container/70 backdrop-blur-md border border-dark-outline/50 text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-aurora-blue/60">
+                <span data-design-text-token="label-lg">ورود به فروشگاه</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Layered Devices Glass Visual -->
+          <div class="col-span-5 relative h-[360px] rounded-lg bg-dark-surface-container/45 border border-dark-outline/40 flex flex-col items-center justify-between p-gutter-lg overflow-hidden">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-aurora-blue/10 via-aurora-violet/10 to-aurora-teal/10" aria-hidden="true"></div>
+
+            <!-- Glassmorphic layered devices line illustration -->
+            <div class="relative z-10 flex-1 w-full flex items-center justify-center">
+              <div class="relative w-64 h-48">
+                <!-- Laptop frame -->
+                <div class="absolute inset-x-4 top-2 h-32 rounded-md bg-dark-surface-container-high/70 backdrop-blur-md border border-aurora-blue/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[42px] text-dark-secondary" aria-hidden="true">laptop_mac</span>
+                </div>
+                <!-- Phone frame -->
+                <div class="absolute right-1 bottom-2 w-20 h-32 rounded-md bg-dark-surface-container-low/85 backdrop-blur-xl border border-aurora-violet/50 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[30px] text-dark-tertiary" aria-hidden="true">smartphone</span>
+                </div>
+                <!-- Watch frame -->
+                <div class="absolute left-2 top-6 w-16 h-20 rounded-md bg-dark-surface-container-low/85 backdrop-blur-xl border border-aurora-teal/50 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px] text-aurora-teal" aria-hidden="true">watch</span>
+                </div>
+                <!-- Controller frame -->
+                <div class="absolute left-16 bottom-0 w-24 h-16 rounded-md bg-dark-surface-container-low/85 backdrop-blur-xl border border-coral-glow/40 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[26px] text-dark-primary" aria-hidden="true">stadia_controller</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Floating Chips -->
+            <div class="relative z-10 flex flex-wrap items-center justify-center gap-gutter-sm">
+              <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline/50 font-label text-label-md text-dark-on-surface">گوشی موبایل</span>
+              <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline/50 font-label text-label-md text-dark-on-surface">لپ‌تاپ</span>
+              <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline/50 font-label text-label-md text-dark-on-surface">ساعت هوشمند</span>
+              <span class="px-3 py-1.5 rounded-full bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline/50 font-label text-label-md text-dark-on-surface">کنسول بازی</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Slim Trust Strip (overlapping hero bottom by ~40px) -->
+      <section class="relative z-20 max-w-[720px] mx-auto -mt-10" aria-label="مزایا">
+        <div class="rounded-lg bg-dark-surface-container-low/80 backdrop-blur-xl border border-dark-outline/50 px-gutter-xl py-gutter-md flex items-center justify-around gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-DEFAULT bg-dark-surface-container/80 border border-aurora-blue/40 flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">support_agent</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">مشاوره تخصصی خرید</span>
+          </div>
+          <div class="h-6 w-px bg-dark-outline/50" aria-hidden="true"></div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-DEFAULT bg-dark-surface-container/80 border border-aurora-teal/40 flex items-center justify-center text-aurora-teal">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">currency_exchange</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">استعلام قیمت روز</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Categories -->
+      <section id="categories" class="relative max-w-[1240px] mx-auto mt-section">
+        <div class="pointer-events-none absolute -inset-x-12 -top-8 -bottom-8 overflow-hidden" aria-hidden="true">
+          <div class="absolute top-4 right-1/4 w-72 h-72 rounded-full bg-aurora-teal/15 blur-3xl"></div>
+          <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-aurora-violet/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface mb-gutter-lg">
+            <span class="bg-gradient-to-l from-aurora-blue to-aurora-teal bg-clip-text text-transparent">دسته‌بندی‌های</span> کالای دیجیتال
+          </h2>
+
+          <div class="grid grid-cols-5 gap-gutter-md items-stretch">
+            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-[200px] rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-aurora-blue/60">
+              <span class="w-14 h-14 rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">smartphone</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">گوشی موبایل</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary">مشاهده</span>
+            </a>
+
+            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-[200px] rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-aurora-blue/60">
+              <span class="w-14 h-14 rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">laptop_mac</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">لپ‌تاپ و کامپیوتر</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary">مشاهده</span>
+            </a>
+
+            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-[200px] rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-aurora-blue/60">
+              <span class="w-14 h-14 rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">watch</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">ساعت هوشمند</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary">مشاهده</span>
+            </a>
+
+            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-[200px] rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-aurora-blue/60">
+              <span class="w-14 h-14 rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">sports_esports</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">کنسول بازی</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary">مشاهده</span>
+            </a>
+
+            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-[200px] rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-lg flex flex-col items-center justify-between text-center gap-gutter-md transition-colors duration-state-change hover:border-aurora-blue/60">
+              <span class="w-14 h-14 rounded-md bg-dark-surface-container/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-secondary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">headphones</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">لوازم جانبی دیجیتال</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-tertiary">مشاهده</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Featured Products -->
+      <section id="featured-products" class="relative max-w-[1240px] mx-auto mt-section">
+        <div class="pointer-events-none absolute -inset-x-12 top-0 bottom-0 overflow-hidden" aria-hidden="true">
+          <div class="absolute top-10 right-10 w-96 h-96 rounded-full bg-aurora-violet/15 blur-3xl"></div>
+          <div class="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-aurora-blue/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface mb-gutter-lg">
+            <span class="bg-gradient-to-l from-aurora-violet to-aurora-blue bg-clip-text text-transparent">محصولات</span> منتخب
+          </h2>
+
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 3 (Alternative Inquiry State) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="inline-block font-label text-label-lg text-aurora-teal">قیمت روز: استعلام بگیرید</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 7 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 8 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change hover:border-aurora-blue/50">
+              <div class="w-full aspect-square rounded-md bg-dark-surface-container/70 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[42px]" aria-hidden="true">devices</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">[برند]</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface min-h-[52px]">[نام محصول]</h3>
+              <div class="pt-gutter-xs border-t border-dark-outline-variant/60">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">[قیمت] تومان</span>
+              </div>
+              <footer class="mt-auto pt-gutter-xs">
+                <a href="#buy" class="w-full inline-flex items-center justify-center py-2.5 px-gutter-md rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">خرید</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <div class="mt-gutter-xl flex justify-center">
+            <a href="#all-products" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-DEFAULT bg-dark-surface-container/70 backdrop-blur-md border border-dark-outline/50 text-dark-on-surface font-label text-label-lg hover:border-aurora-blue/60 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">مشاهده همه محصولات</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Optional Special-Offer Band -->
+      <section class="relative max-w-[1240px] mx-auto mt-section" aria-label="پیشنهاد ویژه">
+        <div class="pointer-events-none absolute -inset-x-8 -top-6 -bottom-6 overflow-hidden" aria-hidden="true">
+          <div class="absolute inset-0 bg-gradient-to-l from-aurora-violet/15 via-coral-glow/10 to-aurora-teal/15 blur-2xl"></div>
+        </div>
+
+        <div class="relative z-10 rounded-xl bg-dark-surface-container-low/60 backdrop-blur-xl border border-dashed border-aurora-violet/60 px-gutter-xl py-gutter-xl flex items-center justify-between gap-gutter-lg">
+          <span class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-dark-surface border border-dashed border-aurora-violet/60 font-label text-label-md text-dark-on-surface-variant" dir="ltr">optional, shown only when an offer is active</span>
+
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-DEFAULT bg-dark-surface-container/80 border border-coral-glow/40 flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_offer</span>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">[عنوان پیشنهاد]</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm" aria-label="شمارش معکوس">
+            <div class="w-12 h-12 rounded-DEFAULT bg-dark-surface-container/80 border border-dark-outline/50 flex items-center justify-center font-label text-label-lg text-dark-on-surface tabular-nums">[۰۰]</div>
+            <div class="w-12 h-12 rounded-DEFAULT bg-dark-surface-container/80 border border-dark-outline/50 flex items-center justify-center font-label text-label-lg text-dark-on-surface tabular-nums">[۰۰]</div>
+            <div class="w-12 h-12 rounded-DEFAULT bg-dark-surface-container/80 border border-dark-outline/50 flex items-center justify-center font-label text-label-lg text-dark-on-surface tabular-nums">[۰۰]</div>
+            <div class="w-12 h-12 rounded-DEFAULT bg-dark-surface-container/80 border border-dark-outline/50 flex items-center justify-center font-label text-label-lg text-dark-on-surface tabular-nums">[۰۰]</div>
+          </div>
+
+          <a href="#offer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">مشاهده پیشنهاد</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 7. About the Store -->
+      <section class="relative max-w-[1240px] mx-auto mt-section">
+        <div class="pointer-events-none absolute -inset-x-10 -top-8 -bottom-8 overflow-hidden" aria-hidden="true">
+          <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-aurora-teal/15 blur-3xl"></div>
+          <div class="absolute bottom-0 left-12 w-80 h-80 rounded-full bg-aurora-blue/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-6 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+              درباره <span class="bg-gradient-to-l from-aurora-teal to-aurora-blue bg-clip-text text-transparent">عصر ارتباط</span>
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+              [متن معرفی فروشگاه]
+            </p>
+            <div class="flex flex-col gap-3 pt-gutter-xs" aria-hidden="true">
+              <div class="h-3 w-full rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+              <div class="h-3 w-11/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+              <div class="h-3 w-10/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+              <div class="h-3 w-8/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+            </div>
+          </div>
+
+          <div class="col-span-6 h-[290px] rounded-xl bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 flex items-center justify-center relative overflow-hidden">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-aurora-teal/10 via-transparent to-aurora-blue/10" aria-hidden="true"></div>
+            <span class="material-symbols-outlined text-[64px] text-dark-on-surface-variant" aria-hidden="true">store</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Brands Strip -->
+      <section class="relative max-w-[1240px] mx-auto mt-section">
+        <div class="pointer-events-none absolute inset-x-0 -top-6 -bottom-6 overflow-hidden" aria-hidden="true">
+          <div class="mx-auto w-96 h-32 rounded-full bg-aurora-violet/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface mb-gutter-lg">برندها</h2>
+          <div class="grid grid-cols-6 gap-gutter-md">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="py-3.5 px-gutter-md rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 text-center font-label text-label-lg text-dark-on-surface">[نام برند]</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="py-3.5 px-gutter-md rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 text-center font-label text-label-lg text-dark-on-surface">[نام برند]</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="py-3.5 px-gutter-md rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 text-center font-label text-label-lg text-dark-on-surface">[نام برند]</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="py-3.5 px-gutter-md rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 text-center font-label text-label-lg text-dark-on-surface">[نام برند]</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="py-3.5 px-gutter-md rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 text-center font-label text-label-lg text-dark-on-surface">[نام برند]</span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="py-3.5 px-gutter-md rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40 text-center font-label text-label-lg text-dark-on-surface">[نام برند]</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FAQ -->
+      <section id="faq" class="relative max-w-[800px] mx-auto mt-section">
+        <div class="pointer-events-none absolute -inset-x-10 -top-6 -bottom-6 overflow-hidden" aria-hidden="true">
+          <div class="mx-auto w-96 h-64 rounded-full bg-aurora-blue/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-center mb-gutter-lg">سؤالات متداول</h2>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+            <details open class="group rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">نحوه دریافت مشاوره تخصصی قبل از خرید چگونه است؟</span>
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-dark-outline-variant/50 flex flex-col gap-3" aria-hidden="true">
+                <div class="h-3 w-full rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+                <div class="h-3 w-11/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+                <div class="h-3 w-8/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-dark-surface-container-low/60 backdrop-blur-xl border border-dark-outline/40">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">آیا امکان استعلام قیمت لحظه‌ای یا تامین مدل‌های دیگر وجود دارد؟</span>
+                <span class="material-symbols-outlined text-[22px] text-dark-secondary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-dark-outline-variant/50 flex flex-col gap-3" aria-hidden="true">
+                <div class="h-3 w-full rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+                <div class="h-3 w-10/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+                <div class="h-3 w-7/12 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Contact Band -->
+      <section class="relative max-w-[1240px] mx-auto mt-section">
+        <div class="pointer-events-none absolute -inset-x-8 -top-6 -bottom-6 overflow-hidden" aria-hidden="true">
+          <div class="absolute inset-0 bg-gradient-to-r from-aurora-teal/15 via-aurora-blue/15 to-aurora-violet/15 blur-2xl"></div>
+        </div>
+
+        <div class="relative z-10 rounded-xl bg-dark-surface-container-low/65 backdrop-blur-xl border border-dark-outline/50 px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">برای راهنمایی خرید با ما در تماس باشید</h2>
+          <div class="flex items-center gap-gutter-md">
+            <a href="#call" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">تماس تلفنی</span>
+            </a>
+            <a href="#whatsapp" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-dark-surface-container/70 backdrop-blur-md border border-dark-outline/50 text-dark-on-surface font-label text-label-lg hover:border-aurora-teal/60 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-aurora-teal" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">واتساپ</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="relative max-w-[1240px] mx-auto mt-section pt-gutter-xl border-t border-dark-outline/40">
+      <div class="flex items-start justify-between gap-gutter-xl pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-md w-full">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-aurora-blue/30 via-aurora-violet/30 to-aurora-teal/30 border border-aurora-blue/40 flex items-center justify-center font-headline text-headline-md text-dark-on-surface">ع</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">فروشگاه عصر ارتباط</span>
+          </div>
+          <div class="h-3 w-4/5 rounded-full bg-dark-surface-container-high/70 border border-dark-outline/30" aria-hidden="true"></div>
+        </div>
+
+        <ul class="flex items-center gap-gutter-xl">
+          <li><a href="#categories" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">دسته‌بندی‌ها</a></li>
+          <li><a href="#featured-products" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">محصولات منتخب</a></li>
+          <li><a href="#faq" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">سؤالات متداول</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-gutter-md border-t border-dark-outline-variant/50">
+        <div class="h-3 w-64 rounded-full bg-dark-surface-container-high/60 border border-dark-outline/30" aria-hidden="true"></div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

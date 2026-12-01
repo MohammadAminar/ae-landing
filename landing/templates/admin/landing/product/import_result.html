@@ -1,0 +1,171 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label='landing' %}">فروشگاه عصر ارتباط</a>
+  &rsaquo; <a href="{% url 'admin:landing_product_changelist' %}">محصولات</a>
+  &rsaquo; گزارش درون‌ریزی محصولات
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" style="max-width: 1100px; margin: 0 auto; direction: rtl; text-align: right; font-family: inherit;">
+
+  <!-- Status Banner -->
+  {% if result.is_dry_run %}
+  <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-right: 6px solid #3b82f6; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
+    <h3 style="margin: 0 0 6px 0; color: #1e40af; font-size: 1.15rem; font-weight: bold;">
+      🔍 گزارش اجرای آزمایشی (Dry Run)
+    </h3>
+    <p style="margin: 0; color: #1e3a8a; font-size: 0.95rem;">
+      این عملیات در حالت آزمایشی اجرا شده است. هیچ محصولی در پایگاه داده ذخیره نشده و هیچ فایلی در دیسک نوشته نشده است.
+    </p>
+  </div>
+  {% elif result.error_count == 0 %}
+  <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-right: 6px solid #22c55e; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
+    <h3 style="margin: 0 0 6px 0; color: #166534; font-size: 1.15rem; font-weight: bold;">
+      ✅ درون‌ریزی با موفقیت انجام شد
+    </h3>
+    <p style="margin: 0; color: #14532d; font-size: 0.95rem;">
+      تمام محصولات مورد نظر با موفقیت در پایگاه داده ایجاد یا بروزرسانی شدند.
+    </p>
+  </div>
+  {% else %}
+  <div style="background: #fef2f2; border: 1px solid #fecaca; border-right: 6px solid #ef4444; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px;">
+    <h3 style="margin: 0 0 6px 0; color: #991b1b; font-size: 1.15rem; font-weight: bold;">
+      ⚠️ عملیات با خطاهای زیر به پایان رسید
+    </h3>
+    <p style="margin: 0; color: #7f1d1d; font-size: 0.95rem;">
+      سطرهای دارای خطا نادیده گرفته شدند، اما سطرهای سالم ذخیره یا بروزرسانی شدند.
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- KPI Cards -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px;">
+    <div style="background: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+      <div style="font-size: 0.85rem; color: #64748b; font-weight: 600;">کل سطرهای فایل</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin-top: 4px;">{{ result.total_rows }}</div>
+    </div>
+    <div style="background: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+      <div style="font-size: 0.85rem; color: #16a34a; font-weight: 600;">ایجاد شده (جدید)</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #15803d; margin-top: 4px;">{{ result.created_count }}</div>
+    </div>
+    <div style="background: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+      <div style="font-size: 0.85rem; color: #0284c7; font-weight: 600;">بروزرسانی شده</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #0369a1; margin-top: 4px;">{{ result.updated_count }}</div>
+    </div>
+    <div style="background: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+      <div style="font-size: 0.85rem; color: #dc2626; font-weight: 600;">دارای خطا (رد شده)</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #b91c1c; margin-top: 4px;">{{ result.error_count }}</div>
+    </div>
+    <div style="background: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+      <div style="font-size: 0.85rem; color: #d97706; font-weight: 600;">دارای هشدار</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #b45309; margin-top: 4px;">{{ result.warning_count }}</div>
+    </div>
+  </div>
+
+  <!-- Global Errors if any -->
+  {% if result.global_errors %}
+  <div style="background: #fee2e2; border-right: 4px solid #ef4444; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; color: #991b1b;">
+    <h4 style="margin: 0 0 8px 0; font-weight: bold;">خطاهای سراسری:</h4>
+    <ul style="margin: 0; padding-right: 20px;">
+      {% for err in result.global_errors %}
+      <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <!-- Details Table -->
+  <div style="background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 24px;">
+    <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+      <h3 style="margin: 0; color: #1e293b; font-size: 1.1rem; font-weight: 700;">
+        ریز گزارش سطر به سطر
+      </h3>
+    </div>
+    
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem;">
+        <thead>
+          <tr style="background: #f1f5f9; color: #475569; font-weight: 700; border-bottom: 1px solid #cbd5e1;">
+            <th style="padding: 12px 14px;">ردیف</th>
+            <th style="padding: 12px 14px;">عملیات</th>
+            <th style="padding: 12px 14px;">نام محصول</th>
+            <th style="padding: 12px 14px;">برند</th>
+            <th style="padding: 12px 14px;">دسته‌بندی</th>
+            <th style="padding: 12px 14px;">قیمت (تومان)</th>
+            <th style="padding: 12px 14px;">تصویر</th>
+            <th style="padding: 12px 14px;">وضعیت / خطاها و هشدارها</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in result.row_results %}
+          <tr style="border-bottom: 1px solid #e2e8f0; background: {% if row.action == 'ERROR' %}#fff1f2{% elif row.warnings %}#fffbeb{% else %}#ffffff{% endif %};">
+            <td style="padding: 10px 14px; font-weight: bold; color: #64748b;">{{ row.row_number }}</td>
+            <td style="padding: 10px 14px;">
+              {% if row.action == 'CREATED' %}
+              <span style="background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">ایجاد</span>
+              {% elif row.action == 'UPDATED' %}
+              <span style="background: #e0f2fe; color: #075985; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">بروزرسانی</span>
+              {% else %}
+              <span style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">خطا</span>
+              {% endif %}
+            </td>
+            <td style="padding: 10px 14px; font-weight: 600; color: #0f172a;">{{ row.name }}</td>
+            <td style="padding: 10px 14px; color: #334155;">{{ row.brand }}</td>
+            <td style="padding: 10px 14px; color: #64748b;">{{ row.category_slug }}</td>
+            <td style="padding: 10px 14px; font-family: monospace;">
+              {% if row.price %}
+                {{ row.price }}
+              {% else %}
+                <span style="color: #64748b; font-size: 0.85rem;">استعلام بگیرید</span>
+              {% endif %}
+            </td>
+            <td style="padding: 10px 14px;">
+              {% if row.image_status == 'ATTACHED' %}
+              <span style="color: #16a34a; font-weight: 600;">✓ پیوست شد</span>
+              {% elif row.image_status == 'MISSING' %}
+              <span style="color: #d97706; font-weight: 600;">یافت نشد</span>
+              {% elif row.image_status == 'ERROR' %}
+              <span style="color: #dc2626; font-weight: 600;">خطای تصویر</span>
+              {% else %}
+              <span style="color: #94a3b8;">بدون تصویر</span>
+              {% endif %}
+            </td>
+            <td style="padding: 10px 14px; font-size: 0.85rem;">
+              {% if row.errors %}
+              <div style="color: #b91c1c; font-weight: 600;">
+                {% for err in row.errors %}<div>• {{ err }}</div>{% endfor %}
+              </div>
+              {% endif %}
+              {% if row.warnings %}
+              <div style="color: #b45309;">
+                {% for warn in row.warnings %}<div>• {{ warn }}</div>{% endfor %}
+              </div>
+              {% endif %}
+              {% if not row.errors and not row.warnings %}
+              <span style="color: #10b981;">بدون خطا</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div style="display: flex; gap: 12px; margin-bottom: 30px;">
+    <a href="{% url 'admin:landing_product_changelist' %}" class="button" style="background: #034694; color: #fff; padding: 10px 22px; font-weight: bold; border-radius: 8px; text-decoration: none;">
+      بازگشت به فهرست محصولات
+    </a>
+    <a href="{% url 'admin:landing_product_import_csv' %}" class="button" style="background: #64748b; color: #fff; padding: 10px 20px; font-weight: 600; border-radius: 8px; text-decoration: none;">
+      درون‌ریزی فایل جدید
+    </a>
+  </div>
+
+</div>
+{% endblock %}
