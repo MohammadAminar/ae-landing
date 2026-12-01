@@ -191,4 +191,23 @@ document.addEventListener('DOMContentLoaded', () => {
       closeMobileMenu();
     }
   });
+
+  // Shoply Hero Dock Search -> opens mobit.ir/search?q=...
+  const shoplySearchInput = document.getElementById('shoplySearchInput');
+  const shoplySearchBtn = document.getElementById('shoplySearchBtn');
+  if (shoplySearchInput && shoplySearchBtn) {
+    const runMobitSearch = () => {
+      const q = (shoplySearchInput.value || '').trim();
+      const base = (shoplySearchInput.dataset.searchBase || 'https://www.mobit.ir/search').replace(/\/+$/, '');
+      const targetUrl = q ? `${base}?q=${encodeURIComponent(q)}` : base.replace(/\/search$/, '');
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    };
+    shoplySearchBtn.addEventListener('click', runMobitSearch);
+    shoplySearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runMobitSearch();
+      }
+    });
+  }
 });

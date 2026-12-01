@@ -4,19 +4,19 @@ html[data-theme="light"] {
   --aurora-content-max-width: 2200px;
 
   /* Light Neutrals (RGB space-separated channels) */
-  --ae-base: 248 248 248;          /* #F8F8F8 */
+  --ae-base: 247 248 249;          /* #F7F8F9 */
   --ae-surface: 255 255 255;       /* #FFFFFF */
-  --ae-surface-high: 236 236 236;  /* #ECECEC */
-  --ae-border: 216 216 216;        /* #D8D8D8 */
-  --ae-text: 26 26 26;             /* #1A1A1A */
-  --ae-text-muted: 85 85 85;       /* #555555 */
-  --ae-text-faint: 102 102 102;    /* #666666 */
+  --ae-surface-high: 239 241 243;  /* #EFF1F3 */
+  --ae-border: 226 229 233;        /* #E2E5E9 */
+  --ae-text: 20 21 24;             /* #141518 */
+  --ae-text-muted: 92 98 107;      /* #5C626B */
+  --ae-text-faint: 118 124 134;    /* #767C86 */
 
-  /* Light Accent: Navy (#0B4A9A) - accent_preset is ignored in light theme */
-  --ae-accent: 11 74 154;          /* #0B4A9A - button */
-  --ae-accent-hover: 7 58 124;     /* #073A7C - hover */
+  /* Light Accent: Shoply Electric Indigo (#4F46E5) */
+  --ae-accent: 79 70 229;          /* #4F46E5 - button */
+  --ae-accent-hover: 67 56 202;    /* #4338CA - hover */
   --ae-on-accent: 255 255 255;     /* #FFFFFF - on-accent */
-  --ae-accent-text: 11 74 154;     /* #0B4A9A - accent text */
+  --ae-accent-text: 79 70 229;     /* #4F46E5 - accent text */
 
   --ae-whatsapp: 26 158 79;        /* #1A9E4F */
 }
@@ -394,17 +394,17 @@ html[data-theme="light"] .aurora-glow {
   display: none !important;
 }
 
-/* Hero Section */
+/* Hero Section (Shoply Soft Sage-Mist Surface) */
 html[data-theme="light"] #hero-card {
-  background-color: #FFFFFF;
-  border-color: #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
+  background: linear-gradient(135deg, #E8EEE9 0%, #F2F5F2 55%, #E1E9E3 100%);
+  border-color: rgba(20, 21, 24, 0.08);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04), 0 18px 40px rgba(16, 24, 40, 0.06);
 }
 
 html[data-theme="light"] #hero-art-frame {
-  background: linear-gradient(135deg, #14284A 0%, #0E1C36 100%) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  background: linear-gradient(145deg, #141518 0%, #1E2028 100%) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 0 14px 32px rgba(20, 21, 24, 0.16);
   color: #FFFFFF;
 }
 
@@ -417,11 +417,11 @@ html[data-theme="light"] #device-phone rect[stroke="rgb(var(--ae-accent-text))"]
 html[data-theme="light"] #device-phone rect[stroke*="var(--ae-accent-text)"],
 html[data-theme="light"] #device-phone g[transform] rect,
 html[data-theme="light"] #device-phone g[transform] path {
-  stroke: #8FB8F0 !important;
+  stroke: #A5B4FC !important;
 }
 
 html[data-theme="light"] #device-phone rect[fill="rgb(var(--ae-accent) / 0.10)"] {
-  fill: rgba(143, 184, 240, 0.12) !important;
+  fill: rgba(165, 180, 252, 0.12) !important;
 }
 
 #hero-art-frame text {
@@ -429,7 +429,7 @@ html[data-theme="light"] #device-phone rect[fill="rgb(var(--ae-accent) / 0.10)"]
 }
 
 #hero-art-frame #device-phone text {
-  fill: #93C5FD;
+  fill: #A5B4FC;
 }
 
 html[data-theme="light"] #hero-art-frame text {
@@ -437,7 +437,7 @@ html[data-theme="light"] #hero-art-frame text {
 }
 
 html[data-theme="light"] #hero-art-frame #device-phone text {
-  fill: #93C5FD !important;
+  fill: #A5B4FC !important;
 }
 
 html[data-theme="light"] #hero-category-chips span,
@@ -448,41 +448,68 @@ html[data-theme="light"] #hero-category-chips a {
 }
 
 html[data-theme="light"] #hero-category-chips a:hover {
-  background-color: rgba(255, 255, 255, 0.20) !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
   color: #FFFFFF !important;
 }
 
 /* Trust Strip */
 html[data-theme="light"] section[aria-label="مزایا"] > div {
   background-color: #FFFFFF;
-  border-color: #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  border-color: #E2E5E9;
+  box-shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
 }
 
-/* Category Cards */
-html[data-theme="light"] #categories a,
-html[data-theme="light"] #categories > div > div > div {
+/* Category Cards (Shoply Split-Pill Style) */
+html[data-theme="light"] #categories .shoply-cat-card {
+  background-color: #F3F4F6;
+  border-color: #E5E7EB;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+  transition: transform 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+
+html[data-theme="light"] #categories a.shoply-cat-card:hover {
   background-color: #FFFFFF;
-  border-color: #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
-  transition: transform 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
-}
-
-html[data-theme="light"] #categories a:hover {
-  border-color: rgba(11, 74, 154, 0.40) !important;
+  border-color: rgba(79, 70, 229, 0.45) !important;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
 }
 
-/* Product Cards */
-html[data-theme="light"] .product-card {
-  background-color: #FFFFFF;
-  border-color: #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+/* Shoply Dark Showcase & Pastel Product Cards */
+html[data-theme="light"] #featured-products .shoply-dark-shell {
+  background-color: #111214;
+  color: #FFFFFF;
+  box-shadow: 0 18px 42px rgba(17, 18, 20, 0.14);
 }
 
-/* Product image area: Pure white background (#FFFFFF) with refined subtle border and clean padding for studio product photography */
+html[data-theme="light"] .product-card.shoply-pastel-1 {
+  background-color: #F7F3B5 !important;
+  border-color: rgba(20, 21, 24, 0.08) !important;
+}
+
+html[data-theme="light"] .product-card.shoply-pastel-2 {
+  background-color: #FADAE4 !important;
+  border-color: rgba(20, 21, 24, 0.08) !important;
+}
+
+html[data-theme="light"] .product-card.shoply-pastel-3 {
+  background-color: #FAD4C0 !important;
+  border-color: rgba(20, 21, 24, 0.08) !important;
+}
+
+html[data-theme="light"] .product-card.shoply-pastel-4 {
+  background-color: #D8F0E8 !important;
+  border-color: rgba(20, 21, 24, 0.08) !important;
+}
+
+html[data-theme="light"] .product-card.shoply-pastel-1,
+html[data-theme="light"] .product-card.shoply-pastel-2,
+html[data-theme="light"] .product-card.shoply-pastel-3,
+html[data-theme="light"] .product-card.shoply-pastel-4 {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* Product image area: Pure white background (#FFFFFF) with refined subtle border */
 .product-card .aspect-\[4\/3\],
 .product-card .aspect-4\/3,
 .product-card .product-img-box {
@@ -494,10 +521,10 @@ html[data-theme="light"] .product-card .aspect-\[4\/3\],
 html[data-theme="light"] .product-card .aspect-4\/3,
 html[data-theme="light"] .product-card .product-img-box {
   background-color: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
+  border: 1px solid rgba(20, 21, 24, 0.06) !important;
 }
 
-/* Dark theme image box: Clean white tile with subtle border so studio photos seamlessly blend without dark border framing */
+/* Dark theme image box: Clean white tile */
 html[data-theme="dark"] .product-card .aspect-\[4\/3\],
 html[data-theme="dark"] .product-card .aspect-4\/3,
 html[data-theme="dark"] .product-card .product-img-box {
@@ -506,18 +533,18 @@ html[data-theme="dark"] .product-card .product-img-box {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
 }
 
-/* Card Button: outline navy that fills navy with white text on hover */
+/* Card Button: Solid Charcoal Pill that turns Electric Indigo on hover */
 html[data-theme="light"] .product-card .product-card-btn {
-  background-color: #FFFFFF;
-  border: 1.5px solid #0B4A9A;
-  color: #0B4A9A;
-  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  background-color: #141518;
+  border: 1.5px solid #141518;
+  color: #FFFFFF;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
 }
 
 html[data-theme="light"] .product-card .product-card-btn:hover {
-  background-color: #0B4A9A;
+  background-color: #4F46E5;
   color: #FFFFFF;
-  border-color: #0B4A9A;
+  border-color: #4F46E5;
 }
 
 html[data-theme="light"] .product-card .product-card-btn:hover svg {
@@ -528,20 +555,20 @@ html[data-theme="light"] .product-card .product-card-btn:hover svg {
 /* "مشاهده همه" Neutral Outline */
 html[data-theme="light"] .section-view-all-btn {
   background-color: #FFFFFF !important;
-  border: 1.5px solid #767676 !important;
-  color: #1A1A1A !important;
+  border: 1.5px solid #D1D5DB !important;
+  color: #141518 !important;
 }
 
 html[data-theme="light"] .section-view-all-btn:hover {
-  border-color: #0B4A9A !important;
-  color: #0B4A9A !important;
+  border-color: #4F46E5 !important;
+  color: #4F46E5 !important;
 }
 
 /* Special Offer Band */
 html[data-theme="light"] #special-offer > div {
-  background: linear-gradient(135deg, #14284A 0%, #0E1C36 100%) !important;
+  background: linear-gradient(135deg, #141518 0%, #1F222A 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.14);
   color: #FFFFFF;
 }
 
@@ -550,7 +577,7 @@ html[data-theme="light"] #special-offer .font-headline {
 }
 
 html[data-theme="light"] #special-offer .w-11 {
-  background-color: #D70A1C !important;
+  background-color: #4F46E5 !important;
   border: none !important;
   color: #FFFFFF !important;
 }
@@ -563,44 +590,66 @@ html[data-theme="light"] #special-offer [id^="timer"] {
 
 html[data-theme="light"] #special-offer a {
   background-color: #FFFFFF !important;
-  color: #0B4A9A !important;
+  color: #141518 !important;
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
 }
 
 html[data-theme="light"] #special-offer a:hover {
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-color: #F3F4F6 !important;
 }
 
-/* About, Why Mobit, Testimonials, Brands, FAQ, Consultation */
-html[data-theme="light"] #about .rounded-xl,
+/* About (Soft Sage Card), Testimonials, Brands, FAQ, Consultation */
+html[data-theme="light"] #about .shoply-sage-shell {
+  background: linear-gradient(135deg, #EAEFEB 0%, #F3F6F3 100%);
+  border: 1px solid rgba(20, 21, 24, 0.08);
+}
+
 html[data-theme="light"] #about .about-card,
 html[data-theme="light"] #why-mobit .why-card,
 html[data-theme="light"] #testimonials .testimonial-card,
 html[data-theme="light"] #consultation .consultation-card {
   background-color: #FFFFFF;
-  border-color: #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  border-color: #E2E5E9;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
 }
 
 html[data-theme="light"] #brands span {
   background-color: #FFFFFF;
-  border: 1px solid #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  border: 1px solid #E2E5E9;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 }
 
 html[data-theme="light"] #faq details {
   background-color: #FFFFFF;
-  border: 1px solid #D8D8D8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  border: 1px solid #E2E5E9;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
 }
 
 html[data-theme="light"] #faq details[open] {
-  border-color: rgba(11, 74, 154, 0.30) !important;
+  border-color: rgba(79, 70, 229, 0.35) !important;
 }
 
 html[data-theme="light"] #faq details summary svg,
 html[data-theme="light"] #faq details summary .material-symbols-outlined {
-  color: #0B4A9A !important;
+  color: #4F46E5 !important;
+}
+
+/* Marquee Ticker */
+@keyframes shoplyMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+.shoply-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: shoplyMarquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shoply-marquee-track {
+    animation: none;
+  }
 }
 
 /* Contact Band */
@@ -612,13 +661,13 @@ html[data-theme="light"] #contact-band > div {
 
 html[data-theme="light"] #contact-band a[href*="call"],
 html[data-theme="light"] #contact-band a[href*="tel:"] {
-  background-color: #0B4A9A !important;
+  background-color: #4F46E5 !important;
   color: #FFFFFF !important;
 }
 
 html[data-theme="light"] #contact-band a[href*="call"]:hover,
 html[data-theme="light"] #contact-band a[href*="tel:"]:hover {
-  background-color: #073A7C !important;
+  background-color: #4338CA !important;
 }
 
 html[data-theme="light"] #contact-band a[href*="wa.me"],
@@ -628,10 +677,11 @@ html[data-theme="light"] #contact-band a[href*="whatsapp"] {
   color: #1A1A1A !important;
 }
 
-/* Footer */
-html[data-theme="light"] footer {
-  background-color: #ECECEC;
-  border-top: 1px solid #D8D8D8;
+/* Footer (Shoply Dark Charcoal Editorial Footer) */
+html[data-theme="light"] footer.shoply-footer {
+  background-color: #111214;
+  border-top: none;
+  color: #E5E7EB;
 }
 
 /* Mobile Sticky Bar & Floating Buttons */
